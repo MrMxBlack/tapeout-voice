@@ -1,0 +1,8 @@
+{
+  "description": "A TapeOut creator stats website where searching an X username shows tracked TapeOut post count, total views, likes and comments, a leaderboard, and a downloadable share card.",
+  "entry": "client/dist/index.html",
+  "name": "TapeOut Voice",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "tapeout-voice"
+}

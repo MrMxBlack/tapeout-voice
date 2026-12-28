@@ -1,0 +1,115 @@
+# Release hardening register
+
+Date: Dec 28, 2026, Dhaka time.
+
+Scope: release before 08:00 Dhaka on Dec 29, 2026. Public link stays off until owner share step. Free sources only. Partial labels stay honest.
+
+Sandbox writes do not ship to production. Load numbers below are sandbox, audit or code measurements with denominators. They are not public traffic proof.
+
+## Measured state
+
+Production copy measured at about 17:44 Dhaka:
+
+- Board: 803 accounts.
+- Lifetime complete: 130.
+- Partial: 673.
+- Counted: 52,816.
+- Views: 43,981,984.
+- Scanned: 218,074.
+- Profile rows: 2,338.
+- Tracking requests: 2,255.
+- Community posts: 0.
+- Post decisions: 0.
+- Board snapshot payload: 471,000 bytes.
+- Listing pause: clear at measure time.
+- FxTwitter newest page and profile cooldowns: clear at measure time.
+
+Pool composition at measure time:
+
+- Incomplete histories: 507.
+- History complete stale newest end Partial: 166.
+- Lifetime complete: 130.
+- Incomplete median remaining: about 3,907 posts.
+- Incomplete within 1,000 remaining: 57.
+- Tiered stale due flow: about 40.1 per hour.
+
+Audits on Dec 28 Dhaka:
+
+- First audit cold launch: 1,985 ms. Desktop settle: 7,601 ms. Mobile settle: 6,721 ms.
+- Second audit cold launch: 5,536 ms. Desktop settle: 12,423 ms. Mobile settle: 9,710 ms and not fully settled in the audit window.
+- Both audits: navigation status 200, console errors 0, broken images 0, mobile horizontal overflow 0 px.
+- Sandbox board shown: 803 accounts, 673 Partial, 52,823 counted, 43,982,119 views, 218,146 scanned.
+
+Final probe on phone viewport:
+
+- Typing a username showed no suggestion list.
+- One counted post profile opened at rank 20 of 803, Lifetime complete, 1 counted post, 9 likely posts, 48 scanned.
+- Chart showed 243,462 views at 100.0 percent for the single counted post.
+- Download card showed preparing status, then card downloaded as PNG status.
+- Copy share text showed copied status.
+- Chinese hero, search, totals and methodology rendered. Chinese sprint note showed the 08:00 Dhaka Dec 29 deadline.
+- Chinese paste, tracking and manual forms rendered. Manual form asked username and post link only.
+- Recent row showed one recent search after the probe search. Code caps recent at two in state, local storage and render.
+
+## Register
+
+| Area | Result | Evidence |
+| --- | --- | --- |
+| Same username concurrent cached search | PASS | 12 of 12 concurrent cached profile calls for a one counted post account succeeded with identical result. Wall time about 13.9 seconds including tool overhead. |
+| Same username concurrent cold search | PASS for honesty, NOT VERIFIED for exact source request count | 5 of 5 concurrent cold nonexistent username searches returned identical honest temporarily unavailable result. Wall time about 19.7 seconds including tool overhead. Code coalesces same search key, but exact source request count was not directly measured. |
+| Different usernames concurrent cold search | PASS for honesty, NOT VERIFIED for speed | 5 of 5 concurrent different nonexistent usernames returned honest temporarily unavailable, not fake not found. Wall time about 21.3 seconds including tool overhead while source stalled. |
+| Duplicate coalescing | PASS limited | Tracking duplicate test: 4 concurrent requests for one new sandbox username returned 1 new and 3 duplicate. Search and paste coalescing exist in code. Exact upstream request counts NOT VERIFIED. |
+| Queue caps and fairness | NOT VERIFIED under public load | Code caps: background scan slots 7, person priority can use 2 extra slots, waiter caps person 90, visible background 60, schedule 30, waiter timeout 75 seconds. Fairness at real public scale was not simulated. |
+| One slow source or account isolation | PASS limited | Cached profile calls succeeded while cold source searches stalled and returned honest unavailable. Full isolation under many slow accounts NOT VERIFIED. |
+| Listing refusal degradation | NOT VERIFIED in a fresh live refusal | Code has listing gate, pace, 429 pause ladder, Retry After handling, single probe recovery, cautious window and hedge suppression. Listing pause was clear at measure time, so fresh refusal behavior was not observed in this round. |
+| FxTwitter cooldown degradation | PASS for honest no save fallback, NOT VERIFIED for full cooldown timing | A real counted post manual check first returned duplicate after verification. Later exact reads failed while source window was closed and manual add saved nothing with a retry message. Separate persisted cooldowns exist in code. |
+| Honest cached fallback | PASS | One counted post cached profile returned 1 counted post, 9 likely posts, scanned 48, found 10, both histories complete and an honest newest replies check failed note. |
+| Database busy and concurrent writes | PASS small, NOT VERIFIED at public scale | Concurrent tracking writes deduplicated correctly in sandbox. Write slot code: 20 active, 200 waiters, 15 second wait. True public load database busy behavior NOT VERIFIED. |
+| Paste link abuse caps | PASS limited | Script text, non X link and javascript link paste returned added 0, failed 0, invalid 3, profiles 0. Code caps paste input at 30,000 characters and 100 links, reports skipped links and uses a 45 second budget. A live 101 link batch was not run to avoid source abuse. |
+| Manual add spam and fake metrics | PASS for fake rejection, NOT VERIFIED for valid uncounted insert | Fake manual post with script title and 1,000,000,000 typed views, likes, replies and reposts was rejected after hardening. Real counted post returned duplicate and typed metrics were not stored. Form now asks username and link only. Valid uncounted insert retest was blocked by closed exact read source window. |
+| Tracking request spam | PASS limited | Duplicate concurrent requests deduplicated. Code cap is 10,000 distinct usernames, duplicates still answer at cap. Live cap boundary NOT VERIFIED. |
+| Likely decision abuse | PASS for invalid target, open design risk | Invalid likely decision for a nonexistent status was rejected. Decisions are global, not per viewer, so one visitor can change totals for everyone. This is bounded to stored likely posts and reversible, but it is not fully abuse proof. |
+| Huge payload guard | PASS code and measure, NOT VERIFIED largest phone render | Largest stored profile payloads measured: Blonskr posts JSON 846,146 bytes, bitcoin2themars 612,370 bytes, board payload 471,000 bytes. Board, counted, likely and community lists render in slices starting at 50. Source response reads are byte capped. Largest profile phone render timing NOT VERIFIED. |
+| XSS and unsafe links | PASS code and sandbox checks, NOT VERIFIED browser exploit suite | No raw HTML injection API found in client or server source. Post titles render as React text. Script like username was rejected by schema. Script paste content was invalid and saved nothing. External links use target blank with noreferrer. |
+| Invalid, private and suspended handling | PASS limited, NOT VERIFIED private live account | Nonexistent usernames returned honest temporarily unavailable while source stalled, not fake certainty. Two unknown total counted accounts later showed not found or suspended errors and were excluded from sizing. A live private account check was not run. |
+| Board load under traffic | PASS audit load, NOT VERIFIED traffic scale | First audit cold launch 1,985 ms, desktop settle 7,601 ms, mobile settle 6,721 ms. Second audit cold launch 5,536 ms, desktop settle 12,423 ms, mobile settle 9,710 ms and not fully settled. Both nav 200, console errors 0, broken images 0, mobile overflow 0 px. Real public traffic scale NOT VERIFIED. |
+| Background scan does not hijack UI | PASS limited | Scan schedule runs every 2 minutes and discovery every 6 hours. Audit and probe loaded board, profile, chart, card, copy, Chinese methodology and forms while schedules were enabled. Long phone interaction during heavy scan NOT VERIFIED. |
+| Offline and slow network recovery | NOT VERIFIED on real device | Code listens for online event and refetches. Board repeat visits render last board from local storage and refresh behind. Real offline recovery NOT VERIFIED. |
+| Phone landscape | NOT VERIFIED | No real phone landscape check was done. |
+| Large font | NOT VERIFIED | No large font check was done. |
+| Card PNG and copy failure fallback | PASS final probe status, NOT VERIFIED real phone | Final probe download showed preparing status, then card downloaded as PNG status. Copy showed copied status. Real phone PNG download into gallery and copy into X remain owner steps. |
+| English and Chinese completeness | PASS key check and final probe | Approximate key check found 100 English keys and 100 Chinese keys with no missing keys either way. Final probe rendered Chinese hero, search, totals, methodology sprint note, paste, tracking and manual form. |
+| Independent disclaimer and official footer | PASS final probe text | English and Chinese footer text says independent community tool, not run by TapeOut, and links official site https://tapeout.net. |
+| Public link and schedules | PASS at check time | Public link off, share list empty. Lifetime scan enabled every 2 minutes. Discovery enabled every 6 hours. |
+
+## Defects fixed in this round
+
+- Sprint deadline extended to before 08:00 Dhaka on Dec 29, 2026 in server policy and English and Chinese methodology.
+- History batch exact number refresh cap lowered during sprint.
+- Board full refresh throttled during sprint while per run patch keeps totals fresh.
+- Pause lane stale first ordering during sprint.
+- Sizing lane counted board accounts only during sprint.
+- Tracking distinct request cap added.
+- Manual post verification added.
+- Manual form simplified to username and post link only.
+- Manual i/web link verification handle fixed in code. Live retest after fix was blocked by closed exact read source window, so that exact path remains NOT VERIFIED live.
+- Community label changed from not checked to link checked.
+
+## Open shortcomings
+
+- 673 Partial accounts remained at the 17:44 measure.
+- Quiet stale feeds cannot flip until a newer post or source proof appears.
+- Incomplete median remaining was about 3,907 posts.
+- Cold first data inside three seconds is NOT VERIFIED while free listing hosts stall. Scanning shell can appear immediately, data answer can take longer.
+- Likely decisions are global.
+- Public traffic, database busy, landscape, large font, offline and real phone card or copy behavior remain NOT VERIFIED.
+- Literal 100 percent completeness cannot be proved from free sources.
+
+## Round 426, Dec 28 about 18:45 Dhaka
+
+- Measured production copy snapshot: board 803, Lifetime complete 128, Partial 675, counted 54,311 before the sandbox run, views 44,424,418, scanned 223,529. Incomplete histories 500, history complete stale newest end about 175, incomplete within 1,000 remaining 67, median remaining about 3,881.
+- Defect found: eight Lifetime complete accounts sat with the older newest end exactly seven days back and sixteen at six days, while the sprint bench excluded every Lifetime account and stretched their recheck interval to a day, so the calendar alone would flip the eight Partial before the deadline even if a newer post existed. Fix: boundary Lifetime accounts keep the two hour cycle and ride the stale interleave. English and Chinese sprint notes name the exception.
+- Sandbox advance run after the fix: 17 jobs, nearest incomplete histories leading, boundary accounts sweulim, x24seven and AmuGuning rechecked, two found a Dec 28 main post, Lifetime 128 to 132 and counted 54,311 to 54,327 in the sandbox copy. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+- Audit: cold launch about 3.5 seconds, desktop settle about 11.5 seconds, mobile settle about 8.4 seconds not fully settled, nav 200, console errors 0, broken images 0, mobile overflow 0 px. Phone hero, search, totals and methodology eye checked clean. Chinese toggle rendered.
+- GitHub package exported to workspace/tapeout-voice-github/ preserving paths, verified exact file count, bytes and hashes against the manifest, secret scan rerun on the export. Push to the private repository is the main agent step. Hosted SDK and runtime cannot export; a plain clone will not run outside the hosted runtime yet, and README says so plainly.
+- Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15 from free sources, boundary guard production gain, flip rate holding to the deadline.
