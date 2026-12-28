@@ -16331,9 +16331,30 @@ export const Actions = {
           // below still bounds it) and its job takes the
           // middle scan priority; same requests, same pace,
           // only the order inside the run changes.
+          // Sprint round Dec 28 about 22:15 Dhaka: board
+          // 803, 171 Lifetime complete and 632 Partial in
+          // the sandbox copy, thirty-five fresh-end
+          // incomplete histories within fifteen hundred
+          // posts of their total and twenty-eight of them
+          // past their newest-end recheck interval, so
+          // this yield swapped the bench head in the
+          // second wave of most runs for the first
+          // account down the bench whose newest end was
+          // not due: the measured baseline run landed
+          // thirteen jobs including a stale-end history
+          // forty-five days back, while the next fresh
+          // tier sat fetched eight to fifty hours ago.
+          // A sprint incomplete pick pages history, not
+          // a recheck, and its batch budget is already
+          // capped by the time left, so the yield's
+          // reason does not apply to it: during the
+          // sprint any scanned pick keeps its bench
+          // place here, and only a waiting first look
+          // still yields late in the run. Pace, gate,
+          // workers and caps are unchanged, and the
+          // yield returns as it was after the deadline.
           if(pick && !pausePick && jobsStarted>0 && deadline - Date.now() < 45000
-            && !(sprint && pick.row
-              && effectiveState(pick.row.scanState,pick.row.repliesState)==="complete")
+            && !(sprint && pick.row && pick.row.scanned>0)
             && (!pick.row || pick.row.scanned===0 || topDueFor(pick.name,pick.row))){
             const fits=pending.find(x=>!inFlight.has(x.name.toLowerCase())
               && x.row && x.row.scanned>0 && !topDueFor(x.name,x.row)

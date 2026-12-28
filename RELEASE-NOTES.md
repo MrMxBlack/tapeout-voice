@@ -163,3 +163,15 @@ Cold search: a cold nonexistent username answered honest not found, and a cold e
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 434 update, Dec 28 2026 Dhaka
+
+Sandbox copy about 22:12 Dhaka: board 803, Partial 632, Lifetime complete 171, counted 57,639, views 45,131,801, scanned 245,843, eight accounts on the seven-day freshness boundary and fifteen at six days. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible eight account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips. Stamps in the fifteen minutes before the copy ran thirty-one incomplete fresh, eight stale complete, six incomplete stale and two boundary Lifetime, so the round 433 ordering penalty is landing in production.
+
+Flip defect found and fixed: thirty-five fresh-end incomplete histories sit within 1,500 posts of their total and twenty-eight of them are past their newest-end recheck interval, so the late-run yield swapped the bench head in the second wave of most runs for the first account down the bench whose newest end was not due. The baseline sandbox advance landed thirteen jobs including a stale-end history forty-five days back, while the next fresh tier sat fetched eight to fifty hours ago. A sprint incomplete pick pages history, not a recheck, and its batch budget is already capped by the time left, so during the sprint any scanned pick now keeps its bench place late in the run and only a waiting first look still yields. English and Chinese methodology and the README sprint note name the held late pick. Sandbox advance after the fix: fifteen jobs, thirteen incomplete fresh-end histories and two stale rechecks, no stale-end jump. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest not found on the listing source. Cold first data inside three seconds remains NOT VERIFIED.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
