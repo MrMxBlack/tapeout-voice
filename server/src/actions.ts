@@ -6778,7 +6778,28 @@ async function nitterTimeline(handle:string, startPath?:string|null, limit=200, 
               // exact reads time out at 4s anyway, so the extra
               // two seconds bought no tail safety, only fewer
               // main pages.
-              Math.min(page===0?20000:18000, budgetMs-(Date.now()-started)-4000))
+              // Sprint round Dec 28 about 22:35 Dhaka:
+              // twenty-two of the thirty-six near-finish
+              // fresh-end histories carried a timeout
+              // error and the measured sandbox advance
+              // started nineteen incomplete jobs of which
+              // fourteen timed out on the first page with
+              // zero progress, while the five that landed
+              // added only seven to nineteen scanned. A
+              // sprint finish batch (history batch past
+              // forty-five seconds) now waits thirty
+              // seconds for its first page and twenty-four
+              // for later pages inside the same budget and
+              // reserve, so a slow page that lands past
+              // the old cap counts instead of stopping the
+              // feed for another retry cycle; no extra
+              // request leaves, pace and gate are
+              // unchanged, and the old caps return after
+              // the deadline.
+              Math.min(opts.historyBatch&&inSprint()&&budgetMs>45000
+                ?(page===0?30000:24000)
+                :(page===0?20000:18000),
+                budgetMs-(Date.now()-started)-4000))
           // Round 94: a small budget kept the fixed ten or
           // eleven second page timeout whatever time was
           // left, so a continue batch starting with ten
@@ -15823,6 +15844,21 @@ export const Actions = {
         // pages first, and the penalty lifts by itself
         // after ten minutes or the deadline. Pace, gate,
         // workers and caps are unchanged.
+        // Sprint round Dec 28 about 22:35 Dhaka: board
+        // 803, 171 Lifetime complete and 632 Partial,
+        // thirty-six fresh-end histories within 1,500
+        // remaining and thirty-nine more within 2,500,
+        // thirty-two of those fetched over an hour ago,
+        // while stale-end histories at 172 and 272
+        // remaining ordered at places twelve and
+        // twenty-two under the twelve-hundred penalty
+        // and land Partial however fast they finish.
+        // The stale ordering penalty now stands at
+        // twenty-six hundred, so every fresh-end history
+        // inside 2,500 remaining pages ahead of a
+        // stale-end history; stale-end histories follow
+        // inside the same bench and the normal order
+        // returns after the deadline.
         const remaining=(x:typeof eligible[number])=>{
           if(!x.row || x.row.totalPosts==null)
             return Number.MAX_SAFE_INTEGER;
@@ -15831,7 +15867,7 @@ export const Actions = {
           const justTimedOut=left<=1500 && staleDays<=7
             && /timed out|timeout|HTTP 502/i.test(x.row.lastError??"")
             && Date.now()-x.row.fetchedAt.getTime()<10*60*1000;
-          return left + (staleDays>7 ? 1200 : 0)
+          return left + (staleDays>7 ? 2600 : 0)
             + (justTimedOut ? 700 : 0);
         };
         const incomplete = eligible.filter(x=>x.row
