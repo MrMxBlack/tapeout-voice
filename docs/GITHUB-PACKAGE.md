@@ -8,12 +8,12 @@ Rule: upload only what needs uploading. Do not upload private data. Nothing in t
 
 Upload exactly 45 files.
 
-Total package size: 2,543,603 bytes.
+Total package size: 2,551,041 bytes.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
 | `README.md` | 6481 | `aedf11d6b5ab634b77d69afe3f740f91a3b01fcd61b9ea368ab5f3fe75bc21a8` |
-| `RELEASE-NOTES.md` | 7211 | `805223f7db5dad852457ef9a1e76d1af42975b63f2b30816201fe6fd7d98337a` |
+| `RELEASE-NOTES.md` | 9209 | `cc1bd942303c957f6036d51ea507c72f918416e96bf94c97f005e35056e46160` |
 | `.gitignore` | 598 | `6e2d9773eb165fbaa982ec876a8b11a3d4f8015491979099e44f15b513907238` |
 | `.env.example` | 191 | `81c6cc04f91fd5aba8900699147ef86403a902f2237b1d87b923e09d0ce2f6f0` |
 | `package.json` | 947 | `e9569b371ab939f6fbd3c27d7abf2a5d3d1d568607c81098359b3433aa631078` |
@@ -24,20 +24,20 @@ Total package size: 2,543,603 bytes.
 | `icon.webp` | 30390 | `2fd1fe131b3a59c35b4aafa30bfdbb16582903a49024035b42858e5685d59344` |
 | `docs/ARCHITECTURE.md` | 6747 | `6c80164ef164040ebe262c7ecaef253425532ed1ae5c9ee84a8a2580a10e6880` |
 | `docs/METHODOLOGY.md` | 3066 | `d8ae0d5f396637e886f251b28dd3f58a930ddce5401479dc453d7874740eb769` |
-| `docs/RELEASE-HARDENING.md` | 15206 | `e3d662e0e5c846abbb34f6b4eb586c36a68f14d289abcff696ae66bc40a2a781` |
-| `docs/GITHUB-PACKAGE.md` | 9,001 | self hash omitted |
+| `docs/RELEASE-HARDENING.md` | 18559 | `8cbc8f456ef152a65bf2ce9c10de2c5fcb266267663279d94352805f84dcf997` |
+| `docs/GITHUB-PACKAGE.md` | 8,986 | self hash omitted |
 | `docs/screenshots/home-desktop.png` | 131166 | `ca1ec0d1602c092c41805a0fd1ea8f99aaf5be162f3219d600ee20e8a007add0` |
 | `docs/screenshots/home-mobile.png` | 174241 | `998c0de206ee3e0cea1f402134901a2b4ed1ad4dcdf722213cfea992b8aa1acb` |
 | `client/build.mjs` | 361 | `e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc` |
 | `client/index.html` | 578 | `1ec25be94513a85281dbf9f4fe9e91064b1c4c454dd9c8bb95ef6d86e829eb75` |
 | `client/tsconfig.json` | 430 | `d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971` |
-| `client/src/App.tsx` | 363458 | `9be2c6aa74cb3b48568e8c3e3c5154092cb61f21524d1f1558d8867739106a48` |
+| `client/src/App.tsx` | 363458 | `bdf5efbf97005423e72a85757f0a9b3063241fa187629fad0f3a5ca6356ac612` |
 | `client/src/api.ts` | 935 | `b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69` |
 | `client/src/globals.d.ts` | 24 | `35d26ea66c86da9701e4f4b467913481ffeae910761cea34c775c5dacb7f8eaa` |
 | `client/src/main.tsx` | 1151 | `300d8cb852036ce595743f0941fe91a34f16714730d40718ff6712e6d9253b2a` |
 | `client/src/theme.css` | 238872 | `3ff24bfe8568dadec873f2cc9242c0acfa6c1aba0f2fceb2d615c2a47a414129` |
 | `server/tsconfig.json` | 343 | `5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5` |
-| `server/src/actions.ts` | 1520387 | `0095de877777c810e761dbd646958df6cec2904ece88c8629651700839ad5767` |
+| `server/src/actions.ts` | 1522474 | `0c532ca1f152c9a0b981cd5a462a2407adc744a10e858183344cedc33fbe55d6` |
 | `server/src/schema.ts` | 5763 | `86d7e49216a6e79cd5b889d2b562b9f963ef330a747ffe472c336a9985962b7d` |
 | `drizzle/0001_initial.sql` | 265 | `9d0ce3a4104592ad945fa542a9a987544fd27f214e2214f15af1b9d1c38ea8f4` |
 | `drizzle/0002_community_posts_and_tracking_requests.sql` | 577 | `02100464d255bdd784a66783fabb74dbf948e447115051f787ce0f8b25ff810a` |

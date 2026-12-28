@@ -87,3 +87,17 @@ Cold timing: a cold nonexistent username answered honest not found in about 10.6
 Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, now counting the possible nine account calendar lapse at 06:00 Dhaka against continued flips. GitHub package re-exported to the workspace export folder with updated manifest hashes and secret scan rerun before the next push to the private repository. Public link stays off.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15 from free sources, boundary guard production gain, flip rate holding to the deadline.
+
+### Round 428 measure, Dec 28 about 19:44 Dhaka
+
+Parent measure about 19:20 Dhaka: board 803, Lifetime complete 147, Partial 656, counted 55,149, views 44,471,631, scanned 227,392. Sandbox copy about 19:30 Dhaka held 484 incomplete histories, 173 history complete stale newest end accounts and about 146 Lifetime complete, with thirty-seven incomplete histories within 1,000 posts of their total and ninety-one within 1,500. Stale due pool was nine accounts plus twenty-four boundary Lifetime accounts on the two hour cycle.
+
+Flip change: one stale place now interleaves four incomplete histories instead of three, and the sprint near batch reaches histories within 1,500 posts of their total. English and Chinese sprint notes name one in five. Sandbox advance run after the change: 13 jobs, three histories completed in the sandbox copy. Sandbox writes do not ship.
+
+Cold timing: cold nonexistent username honest not found in about 9.6 to 16 seconds before the change and about 12.8 seconds after, including tool overhead, while direct listing host probes answered 404 in about 4.0 to 14.0 seconds. Person RSS race now starts at two seconds. Cold first data inside three seconds remains NOT VERIFIED.
+
+Hardening: queue, board patch and discovery read windows raised past the stored row count, tracking reads raised to the 10,000 request cap, so a public search spam wave cannot silently push real accounts out of those reads. Live spam wave at that scale NOT VERIFIED.
+
+Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise. GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.

@@ -7527,6 +7527,16 @@ async function fetchLive(ctx:Ctx, handle:string, fast=false, repliesTo:string|nu
         // after a short grace for the timeline page
         // to land, the same fact grace a timeline 404
         // gets, and no fallback wait follows it.
+        // Sprint round Dec 28 about 19:35 Dhaka: a cold
+        // nonexistent username still answered honest
+        // not found in about 9.6 seconds idle and about
+        // sixteen seconds behind a scan run, although
+        // the RSS route is the one that proves the 404
+        // while timeline hosts stall. The person RSS
+        // race now starts at two seconds; a warm
+        // timeline page still wins before it fires on
+        // most searches, background looks race nothing,
+        // and the ten second race cap is unchanged.
         // Sprint round Dec 28 about 17:00 Dhaka: a cold
         // person search measured about twenty seconds
         // to an honest temporarily-unavailable answer
@@ -7547,7 +7557,7 @@ async function fetchLive(ctx:Ctx, handle:string, fast=false, repliesTo:string|nu
         const rssPage=background?null
           :new Promise<LiveResult>((resolve,reject)=>setTimeout(
             ()=>nitterRss(handle,true).then(resolve,reject),
-            3500));
+            2000));
         const rssFact=rssPage?rssPage.then(
           ()=>new Promise<LiveResult>(()=>{}),
           async (e:unknown)=>{
@@ -9551,7 +9561,15 @@ async function patchBoardSnapshot(ctx: Ctx, advancedKeys: string[]) {
       .from(schema.profileCache)
       .where(and(gt(schema.profileCache.found, 0),
         gt(schema.profileCache.fetchedAt, since)))
-      .orderBy(asc(schema.profileCache.fetchedAt)).limit(3000);
+      // Release hardening Dec 28: stored profile rows
+      // passed 2,338 against several 3,000 row queue
+      // windows, so a public search spam wave could
+      // push real accounts past a window and out of
+      // the queue, patch and discovery reads. Queue
+      // column windows now sit at 6,000, tracking
+      // reads at the 10,000 request cap, and the
+      // zero scanned windows at 2,000.
+      .orderBy(asc(schema.profileCache.fetchedAt)).limit(6000);
     const advancedStamps = advancedKeys.length
       ? await db.select({
           usernameKey: schema.profileCache.usernameKey,
@@ -9974,7 +9992,7 @@ export const Actions = {
           // shallow counts the caps and floors key on. Queue
           // columns only, so the window covers the whole
           // stored set again with room to grow.
-          .orderBy(asc(schema.profileCache.fetchedAt)).limit(3000);
+          .orderBy(asc(schema.profileCache.fetchedAt)).limit(6000);
         // Brand-new queued accounts separately: their fetchedAt is the
         // newest, so past 500 incomplete accounts the oldest-first list
         // above never contains them and the new-account priority below
@@ -9993,11 +10011,11 @@ export const Actions = {
         // were invisible to the new-account pick.
         const newRows = await db.select(queueCols).from(schema.profileCache)
           .where(eq(schema.profileCache.scanned,0))
-          .orderBy(asc(schema.profileCache.fetchedAt)).limit(800);
+          .orderBy(asc(schema.profileCache.fetchedAt)).limit(2000);
         // Round 181: tracking requests passed fifteen hundred, so
         // names past the oldest thousand never joined the queue
         // name list, and one with no profile row was invisible.
-        const requests = await db.select({username:schema.trackingRequests.username}).from(schema.trackingRequests).orderBy(asc(schema.trackingRequests.id)).limit(3000);
+        const requests = await db.select({username:schema.trackingRequests.username}).from(schema.trackingRequests).orderBy(asc(schema.trackingRequests.id)).limit(10000);
         // Starter and requested accounts need their row known even when
         // complete and not due, or they would look unscanned and restart.
         const knownKeys=[...starters, ...requests.map(r=>r.username)].map(n=>n.toLowerCase());
@@ -10013,7 +10031,7 @@ export const Actions = {
           .filter(k=>!presentKeys.has(k));
         const knownRows = missingKnownKeys.length
           ? await db.select(queueCols).from(schema.profileCache)
-              .where(inArray(schema.profileCache.usernameKey, missingKnownKeys)).limit(3000)
+              .where(inArray(schema.profileCache.usernameKey, missingKnownKeys)).limit(6000)
           : [];
         const byKey = new Map([...knownRows, ...rows, ...newRows].map(r=>[r.usernameKey,r]));
         // Round 64: the depth class is board accounts only.
@@ -15716,13 +15734,26 @@ export const Actions = {
           .map((x,i)=>({x,i}))
           .sort((a,b)=>remaining(a.x)-remaining(b.x) || a.i-b.i)
           .map(e=>e.x);
+        // Sprint round Dec 28 about 19:35 Dhaka: board
+        // 803, about 147 Lifetime and 656 Partial at
+        // 19:20, stale due pool down to nine accounts
+        // plus twenty-four boundary Lifetime accounts
+        // on a two hour cycle, while 484 incomplete
+        // histories hold the deterministic flips and
+        // only twenty-seven of them stamped in the
+        // last hour against thirty-nine Lifetime
+        // stamps. One stale place now interleaves four
+        // incomplete histories instead of three; the
+        // stale share still covers the boundary wave
+        // many times over inside its two hours, and
+        // pace, gate and workers are unchanged.
         const sprintBench:typeof eligible=[];
         let si=0, ii=0;
         while(sprintBench.length<159
           && (si<staleTop.length || ii<incomplete.length)){
           const stale=staleTop[si];
           if(stale){ sprintBench.push(stale); si++; }
-          for(let k=0;k<3 && ii<incomplete.length
+          for(let k=0;k<4 && ii<incomplete.length
             && sprintBench.length<159;k++){
             const next=incomplete[ii];
             if(next) sprintBench.push(next);
@@ -24561,10 +24592,18 @@ export const Actions = {
             // paced requests page further into the
             // nearest history instead of re-picking it
             // next run; pace, gate and workers unchanged.
+            // Sprint round Dec 28 about 19:35 Dhaka:
+            // incomplete histories within a thousand
+            // posts of their total drained to thirty
+            // seven, while ninety one sit within
+            // fifteen hundred and the next tier ran
+            // the small routine batch. The near batch
+            // now reaches fifteen hundred remaining;
+            // budget, limit, pace and gate unchanged.
             const sprintNearHistory=sprint&&!!row&&!topDue
               &&effectiveState(row.scanState,row.repliesState)!=="complete"
               &&row.totalPosts!=null
-              &&row.totalPosts-row.scanned<=1000;
+              &&row.totalPosts-row.scanned<=1500;
             const budget = Math.max(8000, Math.min(repliesShallow?55000
               :repliesMid||mainShallow||sprintNearHistory?45000
               :inFlight.size===1?45000:inFlight.size===2?35000:30000, deadline - Date.now()));
@@ -24876,12 +24915,12 @@ export const Actions = {
       // already-scanned account outside the pool must not burn one
       // of the twenty candidate slots rediscovering itself.
       const allKeys = await db.select({usernameKey:schema.profileCache.usernameKey})
-        .from(schema.profileCache).limit(5000);
+        .from(schema.profileCache).limit(10000);
       const existingKeys = new Set(allKeys.map(r=>r.usernameKey));
       // Round 181: past fifteen hundred tracking requests the
       // thousand cap read newer tracked names as untracked.
       const tracked = await db.select({username:schema.trackingRequests.username})
-        .from(schema.trackingRequests).limit(3000);
+        .from(schema.trackingRequests).limit(10000);
       const trackedKeys = new Set(tracked.map(r=>r.username.toLowerCase()));
       const mentionCounts = new Map<string,{name:string;count:number;sources:Set<string>;leadSources:number}>();
       for(const row of rows){
@@ -25780,7 +25819,7 @@ export const Actions = {
         // slice below still bounds how many run.
         // Round 181: 316 zero-scanned names against the 250
         // window hid 57 alive names from the retry too.
-        .orderBy(asc(schema.profileCache.fetchedAt)).limit(800);
+        .orderBy(asc(schema.profileCache.fetchedAt)).limit(2000);
       let notFoundRetries=0;
       const retryJobs = unscannedRows
         .filter(r=>trackedKeys.has(r.usernameKey)
@@ -26154,7 +26193,7 @@ export const Actions = {
                 included: schema.postDecisions.included })
               .from(schema.postDecisions)
               .where(inArray(schema.postDecisions.usernameKey, starterKeys))
-              .orderBy(desc(schema.postDecisions.id)).limit(5000),
+              .orderBy(desc(schema.postDecisions.id)).limit(30000),
           ]);
           const includedByKey=new Map<string,Set<string>>();
           const latestDecision=new Set<string>();
