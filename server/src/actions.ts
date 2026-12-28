@@ -10387,10 +10387,17 @@ export const Actions = {
             // timeout or a 502 does not sit out the
             // full failure backoff while the bench
             // pages stale-end histories past it.
+            // Sprint round Dec 29 about 00:00 Dhaka:
+            // the one-cycle retry now reaches the
+            // same 6,000 line, so the thirty-three
+            // fresh-end histories between 4,000 and
+            // 6,000 remaining stopped on a timeout or
+            // a 502 retry after one schedule cycle
+            // instead of the full failure backoff.
             const sprintNearFresh=sprint&&x.row.scanned>0
               &&!!countedKeys?.has(x.name.toLowerCase())
               &&x.row.totalPosts!=null
-              &&x.row.totalPosts-x.row.scanned<=4000
+              &&x.row.totalPosts-x.row.scanned<=6000
               &&(countedStaleDays?.get(x.name.toLowerCase())??3650)<=7
               &&/timed out|timeout|HTTP 502/i.test(x.row.lastError);
             const backoffMs=/Account not found|HTTP 404/.test(x.row.lastError)?6*60*60*1000
@@ -15944,16 +15951,46 @@ export const Actions = {
         // stale-end history; stale-end histories
         // follow inside the same bench and the
         // normal order returns after the deadline.
+        // Sprint round Dec 29 about 00:00 Dhaka:
+        // sandbox copy board 803, 188 Lifetime
+        // complete and 615 Partial by the stored
+        // snapshot, counted 58,776, views
+        // 45,206,212, scanned 257,728. Thirty-three
+        // fresh-end histories sit between 4,000 and
+        // 6,000 remaining, every one fetched over
+        // six hours ago at a median past sixteen
+        // hours, while forty-five stale-end
+        // histories order ahead of that tier under
+        // the forty-one hundred penalty although
+        // they land Partial however fast they
+        // finish. The stale ordering penalty now
+        // stands at sixty-one hundred and the
+        // timeout ordering penalty reaches the same
+        // 6,000 line the finish batch and one-cycle
+        // retry use below. A fresh-end history whose
+        // older newest end already sits six or seven
+        // days back also orders nearer, three
+        // hundred fifty and seven hundred posts,
+        // because the calendar flips its newest end
+        // stale at 06:00 Dhaka and a history landing
+        // after that reads Partial until a recheck
+        // finds a newer post; the raw remaining
+        // still sizes the finish batch, bench
+        // interleave, pace, gate and workers are
+        // unchanged, and the normal order returns
+        // after the deadline.
         const remaining=(x:typeof eligible[number])=>{
           if(!x.row || x.row.totalPosts==null)
             return Number.MAX_SAFE_INTEGER;
           const left=Math.max(0, x.row.totalPosts - x.row.scanned);
           const staleDays=countedStaleDays?.get(x.name.toLowerCase())??0;
-          const justTimedOut=left<=4000 && staleDays<=7
+          const justTimedOut=left<=6000 && staleDays<=7
             && /timed out|timeout|HTTP 502/i.test(x.row.lastError??"")
             && Date.now()-x.row.fetchedAt.getTime()<10*60*1000;
-          return left + (staleDays>7 ? 4100 : 0)
-            + (justTimedOut ? 700 : 0);
+          const boundaryUrgency=left<=6000
+            ? (staleDays===7 ? 700 : staleDays===6 ? 350 : 0) : 0;
+          return left + (staleDays>7 ? 6100 : 0)
+            + (justTimedOut ? 700 : 0) - boundaryUrgency;
         };
         const incomplete = eligible.filter(x=>x.row
           && effectiveState(x.row.scanState,x.row.repliesState)!=="complete")
@@ -24970,11 +25007,28 @@ export const Actions = {
             // order still seats nearer histories
             // first, and run deadline, pace and
             // gate are unchanged.
+            // Sprint round Dec 29 about 00:00 Dhaka:
+            // board 803, 188 Lifetime complete and
+            // 615 Partial in the sandbox copy,
+            // counted 58,776, views 45,206,212,
+            // scanned 257,728. Thirty-three fresh-end
+            // histories between 4,000 and 6,000
+            // remaining sat at a median fetched age
+            // past sixteen hours on the routine
+            // thirty-second batch. The finish batch
+            // now reaches the same 6,000 line the
+            // ordering penalty and one-cycle retry
+            // use, so that tier pages with the
+            // sixty-second budget, deeper limit and
+            // longer slow-page wait; bench order
+            // still seats nearer histories first,
+            // and run deadline, pace and gate are
+            // unchanged.
             const sprintFinishHistory=sprint&&!!row&&!topDue
               &&effectiveState(row.scanState,row.repliesState)!=="complete"
               &&row.totalPosts!=null
               &&(row.totalPosts-row.scanned<=600
-                ||(row.totalPosts-row.scanned<=4000
+                ||(row.totalPosts-row.scanned<=6000
                   &&(countedStaleDays?.get(key)??3650)<=7));
             const budget = Math.max(8000, Math.min(sprintFinishHistory?60000
               :repliesShallow?55000

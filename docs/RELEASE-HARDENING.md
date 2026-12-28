@@ -185,3 +185,15 @@ Cold nonexistent username honest temporarily unavailable before the fix and hone
 GitHub package re-exported with regenerated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 439 update, Dec 29 2026 Dhaka
+
+Sandbox copy about 00:00 Dhaka: board 803, Partial 615, Lifetime complete 188, counted 58,776, views 45,206,212, scanned 257,728. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible nine account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips.
+
+Flip defects found and fixed: thirty-three fresh-end histories between 4,000 and 6,000 remaining, every one fetched over six hours ago at a median past sixteen hours, while forty-five stale-end histories ordered ahead of them under the forty-one hundred penalty. The stale ordering penalty now stands at sixty-one hundred and the finish batch, one-cycle retry and timeout ordering penalty reach the same 6,000 line; a fresh-end history whose older newest end sits six or seven days back orders three hundred fifty and seven hundred posts nearer so it can land before that end goes stale. English and Chinese methodology updated. Baseline sandbox advance sixteen jobs; after the fix thirteen jobs on a degraded source, six-day boundary history picked and progressing, counted 58,804, scanned 257,895 in the sandbox copy. Sandbox writes do not ship.
+
+Cold nonexistent username honest not found. Hardening recheck: script username rejected by schema, script and javascript paste added 0 and invalid 1.
+
+GitHub package re-exported with regenerated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
