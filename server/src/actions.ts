@@ -16009,13 +16009,42 @@ export const Actions = {
           // boundary urgency still offsets part of
           // the penalty, and the normal order returns
           // after the deadline.
+          // Sprint round Dec 29 about 01:05 Dhaka:
+          // sandbox copy board 803, 194 Lifetime
+          // complete and 609 Partial, counted 59,330,
+          // views 45,283,494, scanned 262,468. The
+          // twenty-three fresh-end histories inside
+          // 1,500 remaining all stamped inside the
+          // hour, nineteen of them on a timeout, and
+          // the timed-out head at 865 to 1,494
+          // remaining stamped twenty to twenty-one
+          // minutes ago, so the twenty-minute window
+          // had just expired and that head re-seated
+          // in the first fourteen incomplete places
+          // ahead of fifty-seven fresh-end histories
+          // between 2,500 and 4,000 remaining at a
+          // median fetched age past fourteen hours,
+          // fifty-four of them past nine. The
+          // baseline advance paged the same head
+          // again, thirteen jobs with eleven stopping
+          // on a timeout, sixty-five scanned and no
+          // flip. The penalty now stands at
+          // twenty-four hundred for forty-five
+          // minutes, so a timed-out head orders
+          // behind the starved fresh tier until that
+          // tier has paged; a progressing head keeps
+          // its place, the boundary urgency still
+          // offsets part of the penalty, bench
+          // interleave, pace, gate and workers are
+          // unchanged, and the normal order returns
+          // after the deadline.
           const justTimedOut=left<=6000 && staleDays<=7
             && /timed out|timeout|HTTP 502/i.test(x.row.lastError??"")
-            && Date.now()-x.row.fetchedAt.getTime()<20*60*1000;
+            && Date.now()-x.row.fetchedAt.getTime()<45*60*1000;
           const boundaryUrgency=left<=6000
             ? (staleDays===7 ? 700 : staleDays===6 ? 350 : 0) : 0;
           return left + (staleDays>7 ? 6100 : 0)
-            + (justTimedOut ? 1600 : 0) - boundaryUrgency;
+            + (justTimedOut ? 2400 : 0) - boundaryUrgency;
         };
         const incomplete = eligible.filter(x=>x.row
           && effectiveState(x.row.scanState,x.row.repliesState)!=="complete")

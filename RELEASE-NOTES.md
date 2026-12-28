@@ -249,3 +249,17 @@ Cold search: a cold nonexistent username answered honest temporarily unavailable
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 441 update, Dec 29 2026 Dhaka
+
+Sandbox copy about 01:05 Dhaka: board 803, Partial 609, Lifetime complete 194, counted 59,330, views 45,283,494, scanned 262,468. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible nine account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips. Sandbox writes do not ship.
+
+Flip defect found and fixed: the twenty-three fresh-end histories inside 1,500 remaining all stamped inside the hour, nineteen on a timeout, and the timed-out head at 865 to 1,494 remaining stamped twenty to twenty-one minutes ago, so the round 440 twenty-minute penalty window had just expired and that head re-seated in the first fourteen incomplete places ahead of fifty-seven fresh-end histories between 2,500 and 4,000 remaining at a median fetched age past fourteen hours, fifty-four past nine. The baseline sandbox advance paged the same head again, thirteen jobs with eleven stopping on a timeout, sixty-five scanned and no flip. The timeout ordering penalty now stands at twenty-four hundred for forty-five minutes, so a timed-out head orders behind the starved fresh tier until that tier has paged; a progressing head keeps its place, boundary urgency still offsets part of the penalty, bench interleave, pace, gate and workers are unchanged, and the normal order returns after the deadline. English and Chinese methodology and the README sprint note name the change. Advance after the fix: eleven jobs, the starved tier itself picked, web3kexin, MostQin and JuiceHumu among them, plus a boundary recheck, board 803 with 609 Partial, 194 Lifetime, counted 59,356, views 45,285,256, scanned 262,709 in the sandbox copy. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest not found before and after the fix. Cold first data inside three seconds remains NOT VERIFIED. Hardening recheck in sandbox: script username rejected by schema, script and javascript paste returned added 0 and invalid 1, nothing saved.
+
+Audit: nav 200, console errors 0, broken images 0, mobile overflow 0. Probe at phone width: typing a username showed no suggestion list, English methodology shows the twenty-four hundred ordering for forty-five minutes, Partial totals honest with 609 of 803 Partial in the sandbox capture, RECENT cap two unchanged in code.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
