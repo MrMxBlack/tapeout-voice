@@ -15851,8 +15851,41 @@ export const Actions = {
         // actually flip; the quiet pool still becomes due
         // on the same two-hour interval and no extra
         // request leaves.
+        // Sprint round Dec 29 about 01:30 Dhaka:
+        // sandbox copy board 803, 194 Lifetime
+        // complete and 609 Partial, counted 59,627,
+        // views 45,303,126, scanned 263,832. Two
+        // measured sandbox advances both spent a
+        // stale place on the same boundary account,
+        // older newest end seven days back, whose
+        // recheck stopped on a timeout both times:
+        // a failed newest-replies check stamps the
+        // top refresh and waits thirty minutes
+        // above, but a recheck stopped on a timeout
+        // or a source 502 stamps only the fetched
+        // time, so the account stayed overdue, kept
+        // the oldest top stamp in its boundary tier
+        // and re-seated first in the stale order
+        // every run, while fifteen six-day and eight
+        // other seven-day boundary accounts come due
+        // inside the hour and their labels lapse at
+        // 06:00 Dhaka if no newer post is caught.
+        // A complete account whose last job stopped
+        // on a timeout, a 502 or the temporarily
+        // unavailable marker inside thirty minutes
+        // now waits out the same thirty minutes
+        // before it rides the sprint bench again;
+        // the fetched stamp the failed job already
+        // writes is the clock, a landed recheck
+        // clears the error and the wait with it,
+        // bench interleave, pace, gate and workers
+        // are unchanged, and the normal order
+        // returns after the deadline.
         const staleTop = eligible.filter(x=>x.row
           && effectiveState(x.row.scanState,x.row.repliesState)==="complete"
+          && !(/timed out|timeout|HTTP 502|temporarily unavailable/i
+              .test(x.row.lastError??"")
+            && Date.now()-x.row.fetchedAt.getTime()<30*60*1000)
           && (!x.row.lastTopRefreshAt
             || topOverdueMs(x.name,x.row)>0
             || (/replies check failed/.test(x.row.lastError??"")
