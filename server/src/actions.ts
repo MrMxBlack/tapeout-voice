@@ -6618,7 +6618,7 @@ function listingFallback(chunk:string): {tier:"confirmed"|"likely";signal:string
     return {tier:"likely",signal:`reply to @${replyingTo}`};
   return null;
 }
-async function nitterTimeline(handle:string, startPath?:string|null, limit=200, mode:"posts"|"replies"="posts", budgetMs=60000, opts:{listingFirst?:boolean;background?:boolean;historyBatch?:boolean}={}): Promise<LiveResult> {
+async function nitterTimeline(handle:string, startPath?:string|null, limit=200, mode:"posts"|"replies"="posts", budgetMs=60000, opts:{listingFirst?:boolean;background?:boolean;historyBatch?:boolean;finishBatch?:boolean}={}): Promise<LiveResult> {
   // Discovery: Nitter timeline pages (ids, text, date). Enrichment: FxTwitter single
   // status for exact views/likes/replies/retweets/bookmarks; filter across text +
   // article title + article preview (article posts have only a URL in text).
@@ -6796,7 +6796,22 @@ async function nitterTimeline(handle:string, startPath?:string|null, limit=200, 
               // request leaves, pace and gate are
               // unchanged, and the old caps return after
               // the deadline.
-              Math.min(opts.historyBatch&&inSprint()&&budgetMs>45000
+              // Sprint round Dec 28 about 22:55 Dhaka:
+              // the finish identity was inferred from a
+              // budget past forty-five seconds, so a
+              // finish pick starting in the second wave
+              // with its budget capped by the run
+              // deadline fell back to the old page caps
+              // although it was the same finish history.
+              // The measured baseline advance started
+              // sixteen jobs and eight incomplete
+              // histories timed out with zero progress.
+              // The finish flag now travels with the
+              // job, the reserve formula still bounds
+              // the wait inside whatever budget remains,
+              // and no extra request leaves.
+              Math.min(opts.historyBatch&&inSprint()
+                &&(opts.finishBatch||budgetMs>45000)
                 ?(page===0?30000:24000)
                 :(page===0?20000:18000),
                 budgetMs-(Date.now()-started)-4000))
@@ -7066,7 +7081,8 @@ async function nitterTimeline(handle:string, startPath?:string|null, limit=200, 
     // replies and forty-eight main; the median page
     // reserve below still bounds overshoot, and every
     // other batch keeps the old cap.
-    const finishBatch=!!opts.historyBatch&&inSprint()&&budgetMs>45000;
+    const finishBatch=!!opts.historyBatch&&inSprint()
+      &&(!!opts.finishBatch||budgetMs>45000);
     if(!cursorHref || visited.has(cursorHref) || Date.now()-started>Math.min(finishBatch?(mode==="replies"?54000:48000):(mode==="replies"?48000:40000),Math.floor(budgetMs*(finishBatch?0.92:0.87)))
       || (budgetMs-(Date.now()-started)<Math.max(mode==="replies"?9000:10000,
         medianPage>0?Math.floor(medianPage*0.9)+pageReserve:0))) {
@@ -8724,9 +8740,9 @@ try {
 }
 }
 
-async function continueOne(ctx: Ctx, handle: string, limit=200, budgetMs=35000, priority:ScanPriority=1): Promise<ProfileResult> {
+async function continueOne(ctx: Ctx, handle: string, limit=200, budgetMs=35000, priority:ScanPriority=1, finishBatch=false): Promise<ProfileResult> {
   return coalesce(`continue:${handle.toLowerCase()}:${limit}`, async ()=>{
-    try{ return await withScanLock(handle.toLowerCase(),()=>continueOneInner(ctx,handle,limit,budgetMs),priority); }
+    try{ return await withScanLock(handle.toLowerCase(),()=>continueOneInner(ctx,handle,limit,budgetMs,undefined,false,false,finishBatch),priority); }
     catch(e){
       if(!isQueueBusy(e)) throw e;
       const cached=await readCache(ctx,handle.toLowerCase()).catch(()=>null);
@@ -8736,7 +8752,7 @@ async function continueOne(ctx: Ctx, handle: string, limit=200, budgetMs=35000, 
   });
 }
 async function continueOneInner(ctx: Ctx, handle: string, limit=200, budgetMs=35000,
-  forceMode?: "posts"|"replies", restarted=false, chained=false): Promise<ProfileResult> {
+  forceMode?: "posts"|"replies", restarted=false, chained=false, finishBatch=false): Promise<ProfileResult> {
 const innerStarted=Date.now();
 const key=handle.toLowerCase();
 const cached=await readCache(ctx,key);
@@ -8861,7 +8877,7 @@ if(waitingFeed===mode){
 if(forceMode && (forceMode==="posts" ? !mainDone : !repliesDone)) mode=forceMode;
 try{
   const {path:cursorPath, gapDate, topDate}=parseGapCursor(mode==="replies" ? cached.repliesCursor : cached.cursor);
-  const live=await nitterTimeline(handle, cursorPath, limit, mode, budgetMs, {historyBatch:true});
+  const live=await nitterTimeline(handle, cursorPath, limit, mode, budgetMs, {historyBatch:true,finishBatch});
   let old:ScannedPost[]=[]; try{ old=parseStoredPosts(cached.postsJson); }catch{ old=[]; }
   const merged=dedupePosts([...live.posts, ...old]);
   // Restarting a feed from the top (no stored cursor) re-reads posts
@@ -8963,7 +8979,7 @@ try{
   if(feedComplete && otherState!=="complete" && !chained
     && chainRemainingMs>=15000)
     return continueOneInner(ctx,handle,limit,chainRemainingMs,
-      mode==="posts"?"replies":"posts",restarted,true);
+      mode==="posts"?"replies":"posts",restarted,true,finishBatch);
   return {status:"ok",username:handle,scanned,scannedFrom:from,scannedTo:to,
     found:merged.length,posts:merged,fetchedAt:values.fetchedAt.toISOString(),
     // A manual continue that can only wait for the listing source to
@@ -9045,7 +9061,7 @@ try{
   // every page cannot loop the batch.
   const remainingMs=budgetMs-(Date.now()-innerStarted);
   if(cursorDead && !restarted && remainingMs>=15000)
-    return continueOneInner(ctx,handle,limit,remainingMs,mode,true);
+    return continueOneInner(ctx,handle,limit,remainingMs,mode,true,false,finishBatch);
   const row=await readCache(ctx,key);
   // Round 187: the failure message names the cause. The
   // generic wording hid HTTP 429 from the advance run's
@@ -10323,10 +10339,21 @@ export const Actions = {
             // places, pace, gate and workers are unchanged,
             // and the normal backoffs return after the
             // deadline.
+            // Sprint round Dec 28 about 22:55 Dhaka:
+            // fresh-end histories inside fifteen
+            // hundred remaining drained to twenty-eight
+            // while thirty-nine more sit inside
+            // twenty-five hundred at a median fetched
+            // age past ten hours, ordering ahead of
+            // stale-end histories under the twenty-six
+            // hundred penalty yet outside this retry
+            // rule. The one-cycle retry now reaches
+            // the same twenty-five hundred line the
+            // ordering and finish batch use.
             const sprintNearFresh=sprint&&x.row.scanned>0
               &&!!countedKeys?.has(x.name.toLowerCase())
               &&x.row.totalPosts!=null
-              &&x.row.totalPosts-x.row.scanned<=1500
+              &&x.row.totalPosts-x.row.scanned<=2500
               &&(countedStaleDays?.get(x.name.toLowerCase())??3650)<=7
               &&/timed out|timeout|HTTP 502/i.test(x.row.lastError);
             const backoffMs=/Account not found|HTTP 404/.test(x.row.lastError)?6*60*60*1000
@@ -15864,7 +15891,7 @@ export const Actions = {
             return Number.MAX_SAFE_INTEGER;
           const left=Math.max(0, x.row.totalPosts - x.row.scanned);
           const staleDays=countedStaleDays?.get(x.name.toLowerCase())??0;
-          const justTimedOut=left<=1500 && staleDays<=7
+          const justTimedOut=left<=2500 && staleDays<=7
             && /timed out|timeout|HTTP 502/i.test(x.row.lastError??"")
             && Date.now()-x.row.fetchedAt.getTime()<10*60*1000;
           return left + (staleDays>7 ? 2600 : 0)
@@ -24843,11 +24870,32 @@ export const Actions = {
             // pool; stale-end histories keep the six
             // hundred line, and run deadline, pace and
             // gate are unchanged.
+            // Sprint round Dec 28 about 22:55 Dhaka:
+            // board 803, 179 Lifetime complete and 624
+            // Partial in the sandbox copy after the
+            // baseline advance, counted 58,141, views
+            // 45,169,847, scanned 250,998. Fresh-end
+            // histories inside fifteen hundred
+            // remaining drained to twenty-eight, while
+            // thirty-nine more sit between fifteen
+            // hundred and twenty-five hundred at a
+            // median fetched age past ten hours, every
+            // one on the routine thirty-second batch
+            // although the ordering penalty already
+            // seats them ahead of stale-end histories.
+            // The finish batch now reaches the same
+            // twenty-five hundred line, so the next
+            // fresh tier pages with the sixty-second
+            // budget and deeper limit instead of
+            // thinning on the routine batch; bench
+            // order still seats nearer histories
+            // first, and run deadline, pace and gate
+            // are unchanged.
             const sprintFinishHistory=sprint&&!!row&&!topDue
               &&effectiveState(row.scanState,row.repliesState)!=="complete"
               &&row.totalPosts!=null
               &&(row.totalPosts-row.scanned<=600
-                ||(row.totalPosts-row.scanned<=1500
+                ||(row.totalPosts-row.scanned<=2500
                   &&(countedStaleDays?.get(key)??3650)<=7));
             const budget = Math.max(8000, Math.min(sprintFinishHistory?60000
               :repliesShallow?55000
@@ -24895,7 +24943,7 @@ export const Actions = {
                   sprint && row
                     && effectiveState(row.scanState,row.repliesState)==="complete"
                     ? 1 : 0,true)
-              : continueOne(ctx,name,sprintFinishHistory?400:repliesShallow||sprintNearHistory?260:repliesMid||mainShallow?180:80,budget,0);
+              : continueOne(ctx,name,sprintFinishHistory?400:repliesShallow||sprintNearHistory?260:repliesMid||mainShallow?180:80,budget,0,sprintFinishHistory);
             const hardCapMs=deadline+2000-Date.now();
             const r = await Promise.race([job,
               new Promise<never>((_resolve,reject)=>setTimeout(
