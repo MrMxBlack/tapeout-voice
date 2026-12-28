@@ -8,12 +8,12 @@ Rule: upload only what needs uploading. Do not upload private data. Nothing in t
 
 Upload exactly 45 files.
 
-Total package size: 2,639,287 bytes.
+Total package size: 2,644,211 bytes.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
 | `README.md` | 8,076 | `dac3dbfca96150fb418e67efa1f0b79df3de2dc6daf8c324ad1a95e0412685c3` |
-| `RELEASE-NOTES.md` | 49,575 | `09d6fed0e51cc51099d8c35defeeb8dfa3597cae79ce325151f556f64e484a12` |
+| `RELEASE-NOTES.md` | 52,715 | `cc27589c2c0979da20dcf28a8e3c73bcc4ffae84e14cd7f7754f334a280d684e` |
 | `.gitignore` | 598 | `6e2d9773eb165fbaa982ec876a8b11a3d4f8015491979099e44f15b513907238` |
 | `.env.example` | 191 | `81c6cc04f91fd5aba8900699147ef86403a902f2237b1d87b923e09d0ce2f6f0` |
 | `package.json` | 947 | `e9569b371ab939f6fbd3c27d7abf2a5d3d1d568607c81098359b3433aa631078` |
@@ -24,7 +24,7 @@ Total package size: 2,639,287 bytes.
 | `icon.webp` | 30,390 | `2fd1fe131b3a59c35b4aafa30bfdbb16582903a49024035b42858e5685d59344` |
 | `docs/ARCHITECTURE.md` | 7,440 | `7616322ec726f41d5a9f311bc219b8b3d1ccfb2bfe7f2f45519f7081898f84c2` |
 | `docs/METHODOLOGY.md` | 3,066 | `d8ae0d5f396637e886f251b28dd3f58a930ddce5401479dc453d7874740eb769` |
-| `docs/RELEASE-HARDENING.md` | 30,502 | `5ce18b85fd44d5d77fa9eb3a978ecf5271241b91a1180d92e91d7f3480c907fe` |
+| `docs/RELEASE-HARDENING.md` | 32,286 | `96ec0e15977d9c69bb9b1729896cc45855d8b08b1347b2adb07862929cc091c5` |
 | `docs/GITHUB-PACKAGE.md` | 9,002 | self hash omitted |
 | `docs/screenshots/home-desktop.png` | 131,166 | `ca1ec0d1602c092c41805a0fd1ea8f99aaf5be162f3219d600ee20e8a007add0` |
 | `docs/screenshots/home-mobile.png` | 174,241 | `998c0de206ee3e0cea1f402134901a2b4ed1ad4dcdf722213cfea992b8aa1acb` |

@@ -209,3 +209,15 @@ Cold nonexistent username honest not found; cold first data inside three seconds
 GitHub package re-exported with regenerated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off, share list empty.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 445 update, Dec 29 2026 Dhaka
+
+Release audit, no ordering tweak. Sandbox copy about 02:28 Dhaka: board 803, Partial 606, Lifetime complete 197, counted 60,596, views 45,542,996, scanned 269,891. Production separate, advancing on schedule, sandbox writes do not ship. Public link off, share empty, owner step only.
+
+Checks measured: cold nonexistent honest temporarily unavailable on timeouts, no fake not found, no suggestion list on typing. Cold zero-found real account found 0 Partial, 26 scanned of 74,709. Cached one-post Lifetime profile, card preview same numbers, copy succeeded, download succeeded, copy fallback in code not triggered in probe. Leaderboard row opened Partial profile honestly. Chinese hero, navigation, totals clean; Chinese script and javascript paste 0 posts, 1 invalid, nothing saved. Script username rejected, manual mismatched username rejected, tracking duplicate true case-insensitive. RECENT cap two in code.
+
+Schedules: lifetime every two minutes and discovery every six hours enabled once each; last twenty lifetime runs seventeen succeeded, one running, three failed including worker overloaded 02:26 Dhaka. Sandbox advance fourteen jobs, two complete, 605 Partial, 198 Lifetime, counted 60,631, scanned 270,120, sandbox only.
+
+Audit nav 200, console errors 0, broken images 0, mobile overflow 0, cold launch about 10.5 seconds in harness. GitHub package re-exported, manifest regenerated, secret scan rerun, push is the main agent step to the private repository.
+
+Still NOT VERIFIED: real phone PNG into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain, flip rate to deadline.
