@@ -16096,8 +16096,33 @@ export const Actions = {
           // bench sooner, because its recheck candidates
           // are the first bench places claimed and the
           // next ones only arrive on a refresh.
+          // Sprint round Dec 28 about 20:46 Dhaka: board
+          // 803, 163 Lifetime complete and 640 Partial in
+          // production, nine stale tops due with every
+          // older end at least fifteen days back and no
+          // boundary Lifetime account due, yet stale
+          // stamps still ran forty-six in the last hour
+          // against twenty-six incomplete stamps although
+          // the bench interleaves one stale place in
+          // eight. The bench refresh every twenty seconds
+          // rebuilt the interleave from the head with
+          // claimed accounts excluded, so each refresh
+          // seated a fresh stale place first and the
+          // short stale job claimed it while incomplete
+          // histories were still paging. During the
+          // sprint the bench now holds its order for the
+          // whole ninety-second run, claimed accounts
+          // still leave it at once, and the pause lane
+          // keeps its ten-second refresh because a
+          // listing pause is exactly when the newest-page
+          // source can flip a stale top. Intake is frozen
+          // and the bench carries far more places than a
+          // run starts, so nothing new is starved; pace,
+          // gate, workers and caps are unchanged and the
+          // twenty-second refresh returns after the
+          // deadline.
           const pending = await getPending(
-            listingPaused()?10000:20000);
+            listingPaused()?10000:sprint?120000:20000);
           // Claim synchronously: two workers finishing their queue
           // read together must not both take the same account, and
           // the loser takes the next slot pick instead of dying.

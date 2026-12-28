@@ -159,3 +159,17 @@ Cold nonexistent username honest not found in about 10.4 seconds including tool 
 GitHub package re-exported with regenerated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 431 update, Dec 28 2026 Dhaka
+
+Production about 21:00 Dhaka: board 803, Partial 639, Lifetime complete 164, counted 56,723, views 44,903,354, scanned 238,882. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible nine account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips.
+
+Flip defect found and fixed: at about 20:46 Dhaka only nine stale tops were due, every older end at least fifteen days back, with no boundary Lifetime account due, yet stale stamps ran forty-six in the last hour against twenty-six incomplete stamps although the bench interleaves one stale place in eight. The bench refresh every twenty seconds rebuilt the interleave from the head with claimed accounts excluded, so each refresh seated a fresh stale place first and the short stale job claimed it while incomplete histories were still paging. During the sprint the bench now holds its order for the whole ninety-second run; claimed accounts still leave it at once, the pause lane keeps its ten-second refresh, and pace, gate, workers and caps are unchanged. English and Chinese methodology name the held order. Baseline sandbox advance before the fix: 10 jobs, all incomplete histories. After the fix: 16 jobs, fourteen incomplete histories and two history-complete rechecks, the one-in-eight share the bench promises. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest not found in about 12.4 seconds including tool overhead. Cold first data inside three seconds remains NOT VERIFIED. Hardening recheck in sandbox: script username rejected by schema, script and javascript paste returned added 0 and invalid 1, nothing saved.
+
+Audit: nav 200, console errors 0, broken images 0, mobile overflow 0, cold launch about 4.0 seconds, desktop settle about 8.7 seconds, mobile settle about 7.0 seconds. Probe at phone width: typing a username showed no suggestion list, English and Chinese methodology show the held bench order, Chinese hero clean, Partial totals honest with 641 of 803 Partial in the sandbox capture.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
