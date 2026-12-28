@@ -7013,7 +7013,20 @@ async function nitterTimeline(handle:string, startPath?:string|null, limit=200, 
     // worker to the next account at once.
     const pageReserve=4000;
     const medianPage=listingMedianMs();
-    if(!cursorHref || visited.has(cursorHref) || Date.now()-started>Math.min(mode==="replies"?48000:40000,Math.floor(budgetMs*0.87))
+    // Sprint round Dec 28 about 19:55 Dhaka: the nearest
+    // incomplete histories advanced only about eight to
+    // thirty-three scanned in a measured sandbox run,
+    // because the paging cap stopped a forty-five-second
+    // batch at eighty-seven percent while pages took
+    // seconds each. A sprint finish batch (budget past
+    // forty-five seconds, set below for histories within
+    // six hundred posts of their total) may page to
+    // ninety-two percent, capped at fifty-four seconds
+    // replies and forty-eight main; the median page
+    // reserve below still bounds overshoot, and every
+    // other batch keeps the old cap.
+    const finishBatch=!!opts.historyBatch&&inSprint()&&budgetMs>45000;
+    if(!cursorHref || visited.has(cursorHref) || Date.now()-started>Math.min(finishBatch?(mode==="replies"?54000:48000):(mode==="replies"?48000:40000),Math.floor(budgetMs*(finishBatch?0.92:0.87)))
       || (budgetMs-(Date.now()-started)<Math.max(mode==="replies"?9000:10000,
         medianPage>0?Math.floor(medianPage*0.9)+pageReserve:0))) {
       if(cursorHref && visited.has(cursorHref)) nextCursor=null;
@@ -7533,7 +7546,12 @@ async function fetchLive(ctx:Ctx, handle:string, fast=false, repliesTo:string|nu
         // sixteen seconds behind a scan run, although
         // the RSS route is the one that proves the 404
         // while timeline hosts stall. The person RSS
-        // race now starts at two seconds; a warm
+        // race now starts at two seconds, and sprint
+        // round Dec 28 about 19:55 Dhaka moves it to
+        // about one second, because measured listing
+        // pages take five to sixteen seconds, so the
+        // race already fires on a cold look and the
+        // extra second only delays the answer; a warm
         // timeline page still wins before it fires on
         // most searches, background looks race nothing,
         // and the ten second race cap is unchanged.
@@ -7557,7 +7575,7 @@ async function fetchLive(ctx:Ctx, handle:string, fast=false, repliesTo:string|nu
         const rssPage=background?null
           :new Promise<LiveResult>((resolve,reject)=>setTimeout(
             ()=>nitterRss(handle,true).then(resolve,reject),
-            2000));
+            1200));
         const rssFact=rssPage?rssPage.then(
           ()=>new Promise<LiveResult>(()=>{}),
           async (e:unknown)=>{
@@ -15747,13 +15765,23 @@ export const Actions = {
         // stale share still covers the boundary wave
         // many times over inside its two hours, and
         // pace, gate and workers are unchanged.
+        // Sprint round Dec 28 about 19:55 Dhaka: the
+        // due stale pool drained to six accounts with
+        // no boundary account due, stale stamps still
+        // ran about thirty-seven in the last hour
+        // against twenty-four incomplete stamps in the
+        // sandbox copy, because stale jobs are shorter.
+        // One stale place now interleaves five
+        // incomplete histories; the stale share still
+        // covers the measured due flow and the
+        // boundary wave inside its two hours.
         const sprintBench:typeof eligible=[];
         let si=0, ii=0;
         while(sprintBench.length<159
           && (si<staleTop.length || ii<incomplete.length)){
           const stale=staleTop[si];
           if(stale){ sprintBench.push(stale); si++; }
-          for(let k=0;k<4 && ii<incomplete.length
+          for(let k=0;k<5 && ii<incomplete.length
             && sprintBench.length<159;k++){
             const next=incomplete[ii];
             if(next) sprintBench.push(next);
@@ -24604,7 +24632,24 @@ export const Actions = {
               &&effectiveState(row.scanState,row.repliesState)!=="complete"
               &&row.totalPosts!=null
               &&row.totalPosts-row.scanned<=1500;
-            const budget = Math.max(8000, Math.min(repliesShallow?55000
+            // Sprint round Dec 28 about 19:55 Dhaka: eight
+            // incomplete histories sit within six hundred
+            // posts of their total, five with both newest
+            // ends fresh, and a measured sandbox run
+            // advanced the nearest ones only about eight
+            // to thirty-three scanned before the batch
+            // ended, so they went back to the bench
+            // unfinished. A history within six hundred
+            // now takes a sixty-second finish batch and
+            // the deeper limit below, inside the same
+            // run deadline, pace and gate; the near tier
+            // past six hundred keeps forty-five seconds.
+            const sprintFinishHistory=sprint&&!!row&&!topDue
+              &&effectiveState(row.scanState,row.repliesState)!=="complete"
+              &&row.totalPosts!=null
+              &&row.totalPosts-row.scanned<=600;
+            const budget = Math.max(8000, Math.min(sprintFinishHistory?60000
+              :repliesShallow?55000
               :repliesMid||mainShallow||sprintNearHistory?45000
               :inFlight.size===1?45000:inFlight.size===2?35000:30000, deadline - Date.now()));
             // Round 104: a zero-scanned queued name read as
@@ -24649,7 +24694,7 @@ export const Actions = {
                   sprint && row
                     && effectiveState(row.scanState,row.repliesState)==="complete"
                     ? 1 : 0,true)
-              : continueOne(ctx,name,repliesShallow||sprintNearHistory?260:repliesMid||mainShallow?180:80,budget,0);
+              : continueOne(ctx,name,sprintFinishHistory?400:repliesShallow||sprintNearHistory?260:repliesMid||mainShallow?180:80,budget,0);
             const hardCapMs=deadline+2000-Date.now();
             const r = await Promise.race([job,
               new Promise<never>((_resolve,reject)=>setTimeout(

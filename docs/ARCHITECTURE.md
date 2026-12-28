@@ -82,9 +82,10 @@ During the release sprint until before 08:00 Dhaka on Dec 29, 2026:
 - Discovery intake is frozen.
 - Background budget goes to counted Partial accounts.
 - Incomplete histories nearest finish come first.
-- Due history complete stale newest end rechecks interleave one in four.
+- Due history complete stale newest end rechecks interleave one in six.
+- Incomplete histories within 600 posts of their total take a 60 second finish batch; within 1,500 they take the longer near batch.
 - Stale recheck interval is tiered by older newest end age: 2, 4, 8 and 24 hours.
-- Lifetime complete accounts are not rechecked.
+- Lifetime complete accounts are not rechecked except those near the freshness boundary, older newest end six or seven days back, on a two hour cycle.
 - Found zero, likely only and waiting work pauses.
 - Searched usernames still get a first look.
 - Each run patches changed accounts into the stored board snapshot.

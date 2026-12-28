@@ -135,3 +135,15 @@ Final probe on phone viewport:
 - Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, counting the possible nine account calendar lapse at Dec 29 06:00 Dhaka against continued flips.
 - GitHub package re-exported with updated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off.
 - Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, interleave and near batch production gain, queue window spam wave live, flip rate holding to the deadline.
+
+## Round 429 update, Dec 28 2026 Dhaka
+
+Sandbox audit about 20:06 Dhaka: board 803, Partial 649, Lifetime complete 154, counted 55,750, views 44,640,173, scanned 231,907. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible nine account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips.
+
+Flip change: due stale pool measured six accounts with no boundary account due, while stale stamps ran about thirty-seven in the last hour against twenty-four incomplete stamps in the sandbox copy. One stale place now interleaves five incomplete histories, one in six, in English and Chinese methodology. Eight incomplete histories sit within 600 posts of their total; they now take a 60 second finish batch, deeper limit and wider paging window inside the same run deadline, pace and gate. Baseline sandbox advance: 14 jobs, nearest histories advanced about eight to thirty-three scanned. After the change: 19 jobs in the sandbox copy, several ending stopped on source timeouts, so production gain is NOT VERIFIED yet. Sandbox writes do not ship.
+
+Cold search: person RSS race starts at about 1.2 seconds instead of two. A cold nonexistent username in the sandbox answered honest temporarily unavailable on source timeouts, not a fabricated not found. Cold first data inside three seconds remains NOT VERIFIED.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
