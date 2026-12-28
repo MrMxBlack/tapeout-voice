@@ -139,3 +139,15 @@ Audit: nav 200, console errors 0, broken images 0, mobile overflow 0, cold launc
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 432 update, Dec 28 2026 Dhaka
+
+Production about 21:35 Dhaka: board 803, Partial 635, Lifetime complete 168, counted about 57,254, views about 45,113,281, scanned about 243,085 by about 21:40. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible nine account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips. Held bench production stamps in the last fifteen minutes ran about thirty incomplete and twelve Lifetime against zero stale, so the one in eight share is landing.
+
+Flip defect found and fixed: thirty-six fresh-end incomplete histories sit within 1,500 posts of their total, head at 703 remaining, and nine of the first twelve head places were main-complete with only the replies feed left, stopped on an HTTP 502 or a timeout about five minutes earlier. The movable-feed backoff bypass cannot help when the other feed is complete, so the five and ten minute failure backoffs idled the deterministic flips while the bench paged deeper histories. A counted near-finish fresh-end history stopped on a timeout or a 502 now retries after one schedule cycle, two minutes, and a fresh-end history inside 1,500 remaining takes the sixty-second finish batch and its deeper limit, where the six hundred line held only eight stale-end histories. Stale-end histories keep the six hundred line. English and Chinese methodology name the finish batch and the one-cycle retry. Baseline sandbox advance before the fix: 14 jobs, thirteen incomplete and one boundary recheck, board scanned up about 619, none of the head histories finished. After the fix: 10 jobs, the stopped head histories themselves picked, one history completed and flipped Lifetime complete in the sandbox copy, 803 board, 634 Partial, 169 Lifetime, counted 57,081, views 44,947,406, scanned 241,933. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest not found in about eight seconds including tool overhead. Cold first data inside three seconds remains NOT VERIFIED.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.

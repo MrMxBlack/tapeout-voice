@@ -8,12 +8,12 @@ Rule: upload only what needs uploading. Do not upload private data. Nothing in t
 
 Upload exactly 45 files.
 
-Total package size: 2,569,956 bytes.
+Total package size: 2,575,448 bytes.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
-| `README.md` | 6,542 | `2fa1bcaef5995c5fd6b5a487816a1f33e4dd796bab4a9d945735baccdd4cfff8` |
-| `RELEASE-NOTES.md` | 15,511 | `9d4b832b8cb6dcc890c3143e3fdc8399e30bdcdb259c59f3a1bc2651d8e6b7d4` |
+| `README.md` | 6,737 | `6c62413f593db9f83bff4cdcca5b5513a2b25d2b11022c887fb480dd4f5cca23` |
+| `RELEASE-NOTES.md` | 18,063 | `1456ab097c8906a5f6d70f2bfaab02dbf4ee4ebabfa8a6e30631f0c66db2d6ce` |
 | `.gitignore` | 598 | `6e2d9773eb165fbaa982ec876a8b11a3d4f8015491979099e44f15b513907238` |
 | `.env.example` | 191 | `81c6cc04f91fd5aba8900699147ef86403a902f2237b1d87b923e09d0ce2f6f0` |
 | `package.json` | 947 | `e9569b371ab939f6fbd3c27d7abf2a5d3d1d568607c81098359b3433aa631078` |
@@ -31,13 +31,13 @@ Total package size: 2,569,956 bytes.
 | `client/build.mjs` | 361 | `e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc` |
 | `client/index.html` | 578 | `1ec25be94513a85281dbf9f4fe9e91064b1c4c454dd9c8bb95ef6d86e829eb75` |
 | `client/tsconfig.json` | 430 | `d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971` |
-| `client/src/App.tsx` | 363,708 | `51b6ef0d6a72e95006d17ec55494640500e1562e821239149b3f2a8469991891` |
+| `client/src/App.tsx` | 364,088 | `063e4f776c6ac8f6d6a422b2d9b8a8a29054a85785cb4f54215abf6f181b281d` |
 | `client/src/api.ts` | 935 | `b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69` |
 | `client/src/globals.d.ts` | 24 | `35d26ea66c86da9701e4f4b467913481ffeae910761cea34c775c5dacb7f8eaa` |
 | `client/src/main.tsx` | 1,151 | `300d8cb852036ce595743f0941fe91a34f16714730d40718ff6712e6d9253b2a` |
 | `client/src/theme.css` | 238,872 | `3ff24bfe8568dadec873f2cc9242c0acfa6c1aba0f2fceb2d615c2a47a414129` |
 | `server/tsconfig.json` | 343 | `5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5` |
-| `server/src/actions.ts` | 1,528,077 | `a8ed871531245b240e71060d6576ad42d0c850ad73db4e94a88b18ca7f318aa9` |
+| `server/src/actions.ts` | 1,530,442 | `03bd7feeb6c029484813f041a11aea7d7e0e99903a5f13bc1242465867b21a8e` |
 | `server/src/schema.ts` | 5,763 | `86d7e49216a6e79cd5b889d2b562b9f963ef330a747ffe472c336a9985962b7d` |
 | `drizzle/0001_initial.sql` | 265 | `9d0ce3a4104592ad945fa542a9a987544fd27f214e2214f15af1b9d1c38ea8f4` |
 | `drizzle/0002_community_posts_and_tracking_requests.sql` | 577 | `02100464d255bdd784a66783fabb74dbf948e447115051f787ce0f8b25ff810a` |
@@ -105,7 +105,7 @@ Private term scan:
 - Other personal platform handles checked: 0 hits.
 - Owner location terms checked: 0 hits.
 - Mail provider term checked: 0 hits.
-- Owner public X handle: 57 hits in source seed, starter and comments. This is public project data already shown by the website, but owner approval is still required before making the repository public. If approval is not given, remove or redact seed and starter references before public release and accept the product change that follows.
+- Owner public X handle: 60 hits in source seed, starter and comments. This is public project data already shown by the website, but owner approval is still required before making the repository public. If approval is not given, remove or redact seed and starter references before public release and accept the product change that follows.
 
 Public X handles also appear in counting signals, seed posts and starter account logic. Those are needed for the counting rules and are public project data, not credentials.
 

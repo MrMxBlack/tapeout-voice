@@ -10264,8 +10264,32 @@ export const Actions = {
             // dedicated replies slot at once. An expired resume
             // position restarts after one schedule cycle instead
             // of sitting out the generic failure backoff.
+            // Sprint round Dec 28 about 21:35 Dhaka: board
+            // 803, 168 Lifetime complete and 635 Partial,
+            // thirty-six fresh-end incomplete histories
+            // within fifteen hundred posts of their total,
+            // and nine of the first twelve head places were
+            // main-complete with only the replies feed left,
+            // stopped on an HTTP 502 or a timeout five
+            // minutes earlier. The movable-feed bypass
+            // cannot help them, the other feed is complete,
+            // so the five and ten minute backoffs idled the
+            // deterministic flips while the bench paged
+            // deeper histories. A counted near-finish
+            // fresh-end history stopped on a timeout or a
+            // 502 now retries after one schedule cycle,
+            // like an expired resume position; bench
+            // places, pace, gate and workers are unchanged,
+            // and the normal backoffs return after the
+            // deadline.
+            const sprintNearFresh=sprint&&x.row.scanned>0
+              &&!!countedKeys?.has(x.name.toLowerCase())
+              &&x.row.totalPosts!=null
+              &&x.row.totalPosts-x.row.scanned<=1500
+              &&(countedStaleDays?.get(x.name.toLowerCase())??3650)<=7
+              &&/timed out|timeout|HTTP 502/i.test(x.row.lastError);
             const backoffMs=/Account not found|HTTP 404/.test(x.row.lastError)?6*60*60*1000
-              :/Resume position expired/.test(x.row.lastError)?2*60*1000
+              :/Resume position expired/.test(x.row.lastError)||sprintNearFresh?2*60*1000
               // A zero-scanned account that keeps timing out is
               // often a phantom or generic name; retrying it every
               // five minutes took the new-account slot from real
@@ -24700,10 +24724,28 @@ export const Actions = {
             // the deeper limit below, inside the same
             // run deadline, pace and gate; the near tier
             // past six hundred keeps forty-five seconds.
+            // Sprint round Dec 28 about 21:35 Dhaka: the
+            // six hundred line now holds eight histories,
+            // every one stale-end, while thirty-six
+            // fresh-end histories sit within fifteen
+            // hundred remaining, head at seven hundred
+            // three, and a measured sandbox run of
+            // thirteen incomplete jobs added about six
+            // hundred scanned and finished none of them
+            // on the forty-five-second near batch. A
+            // fresh-end history inside fifteen hundred
+            // now takes the sixty-second finish batch and
+            // its deeper limit too, so the head flips
+            // instead of thinning across the whole near
+            // pool; stale-end histories keep the six
+            // hundred line, and run deadline, pace and
+            // gate are unchanged.
             const sprintFinishHistory=sprint&&!!row&&!topDue
               &&effectiveState(row.scanState,row.repliesState)!=="complete"
               &&row.totalPosts!=null
-              &&row.totalPosts-row.scanned<=600;
+              &&(row.totalPosts-row.scanned<=600
+                ||(row.totalPosts-row.scanned<=1500
+                  &&(countedStaleDays?.get(key)??3650)<=7));
             const budget = Math.max(8000, Math.min(sprintFinishHistory?60000
               :repliesShallow?55000
               :repliesMid||mainShallow||sprintNearHistory?45000
