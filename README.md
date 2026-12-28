@@ -51,7 +51,7 @@ Free public sources cannot prove literal 100 percent completeness. Deleted, priv
 
 ## Release sprint note
 
-Until before 08:00 Dhaka on Dec 29, 2026, discovery intake is frozen and scan budget is directed to counted Partial accounts nearest finish, with due stale newest end rechecks interleaved. Searched usernames still get a first look. Mention leads are still stored for later discovery. Lifetime complete accounts on the freshness boundary, older newest end seven days back, keep a two hour recheck cycle so a newer post is caught before the label lapses.
+Until before 08:00 Dhaka on Dec 29, 2026, discovery intake is frozen and scan budget is directed to counted Partial accounts nearest finish, with due stale newest end rechecks interleaved. Searched usernames still get a first look. Mention leads are still stored for later discovery. Lifetime complete accounts near the freshness boundary, older newest end six or seven days back, keep a two hour recheck cycle so a newer post is caught before the label lapses.
 
 ## Setup and run
 

@@ -9809,8 +9809,20 @@ export const Actions = {
           // the source has started serving is caught
           // before the label lapses; every other Lifetime
           // account still waits a day.
+          // Sprint round Dec 28 about 19:15 Dhaka: board
+          // 803, Lifetime complete 144, Partial 659, nine
+          // accounts on the seven-day boundary and sixteen
+          // more at six days, every one of the sixteen
+          // overdue a recheck by hours, some by more than
+          // a day, because the guard only started at
+          // seven. The guard now starts at six days, one
+          // day before the boundary, so a newer post is
+          // caught while there is still a day of label
+          // left instead of in the final hours; the extra
+          // due flow is about eight an hour against a
+          // stale interleave capacity far past that.
           if(countedDisplay?.get(key)!==false)
-            return (countedStaleDays?.get(key)??0)>=7
+            return (countedStaleDays?.get(key)??0)>=6
               ? 2*60*60*1000 : 24*60*60*1000;
           // Sprint round Dec 28 about 17:35 Dhaka: the
           // stale pool held 168 history-complete Partial
@@ -15623,13 +15635,13 @@ export const Actions = {
           && (counted.has(x.name.toLowerCase())
             || starterKeys.has(x.name.toLowerCase()))
           // Boundary Lifetime accounts (older newest end
-          // seven days back) stay eligible so the stale
-          // interleave can recheck them before the label
-          // lapses; they are history-complete, so they
-          // can only ride the stale places, never the
-          // incomplete history places.
+          // six or seven days back) stay eligible so the
+          // stale interleave can recheck them before the
+          // label lapses; they are history-complete, so
+          // they can only ride the stale places, never
+          // the incomplete history places.
           && (countedDisplay?.get(x.name.toLowerCase())!==true
-            || (countedStaleDays?.get(x.name.toLowerCase())??0)>=7));
+            || (countedStaleDays?.get(x.name.toLowerCase())??0)>=6));
         // Sprint round Dec 28 about 16:25 Dhaka: of 154
         // history-complete stale-top Partial accounts only
         // 34 were due a recheck and 120 had been rechecked
@@ -26470,7 +26482,23 @@ export const Actions = {
       const existing=exact[0];
       if(existing) await db.update(schema.postDecisions).set({included:args.included?1:0,url:canonical})
         .where(eq(schema.postDecisions.id,existing.id));
-      else await db.insert(schema.postDecisions).values({usernameKey:key,url:canonical,included:args.included?1:0});
+      else {
+        // Release hardening Dec 28: decisions were
+        // unbounded while the board read capped at five
+        // thousand, so a spam wave deciding thousands of
+        // likely posts would silently drop older choices
+        // from board totals. The board read now carries
+        // thirty thousand, past the stored likely pool,
+        // and new decisions stop at that same cap with
+        // an honest error instead of saving a choice the
+        // board would never show. Changing an existing
+        // choice always works.
+        const total=await db.select({n:sql<number>`count(*)`})
+          .from(schema.postDecisions);
+        if((total[0]?.n??0)>=30000)
+          throw new Error("Likely post choices are full just now; try again later");
+        await db.insert(schema.postDecisions).values({usernameKey:key,url:canonical,included:args.included?1:0});
+      }
       // Older duplicates from a pre-lock race must not outvote this
       // newest choice on the board or profile.
       for(const dup of exact.slice(1))
@@ -26499,7 +26527,7 @@ export const Actions = {
     response: z.object({ decisions: z.array(z.object({usernameKey:z.string(),url:z.string(),included:z.boolean()})) }),
     async handler(ctx){
       const db = ctx.db<typeof schema>();
-      const rows = await db.select().from(schema.postDecisions).orderBy(desc(schema.postDecisions.id)).limit(5000);
+      const rows = await db.select().from(schema.postDecisions).orderBy(desc(schema.postDecisions.id)).limit(30000);
       return {decisions:rows.map(r=>({usernameKey:r.usernameKey,url:r.url,included:r.included===1}))};
     },
   }),
