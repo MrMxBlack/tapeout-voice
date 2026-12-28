@@ -8,12 +8,12 @@ Rule: upload only what needs uploading. Do not upload private data. Nothing in t
 
 Upload exactly 45 files.
 
-Total package size: 2,595,999 bytes.
+Total package size: 2,600,925 bytes.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
-| `README.md` | 7,332 | `9178d19ac06922c3d0b21bf1f06ed7ea172d607f0a8668dbec9d4ba543302355` |
-| `RELEASE-NOTES.md` | 28,771 | `758d5221e596ed70d8662bc7c1de9b22ed9bf66d16ee384f4300038e43cbfdfc` |
+| `README.md` | 7,325 | `bb0f849a5b4d4a6a81f18322b8912cb19a2cee02b5efb7b9aa80ee99513bee99` |
+| `RELEASE-NOTES.md` | 31,190 | `8fd480243bc99ea91a927caac772865f360a8fed4cfecef0a4775457148dab9b` |
 | `.gitignore` | 598 | `6e2d9773eb165fbaa982ec876a8b11a3d4f8015491979099e44f15b513907238` |
 | `.env.example` | 191 | `81c6cc04f91fd5aba8900699147ef86403a902f2237b1d87b923e09d0ce2f6f0` |
 | `package.json` | 947 | `e9569b371ab939f6fbd3c27d7abf2a5d3d1d568607c81098359b3433aa631078` |
@@ -31,13 +31,13 @@ Total package size: 2,595,999 bytes.
 | `client/build.mjs` | 361 | `e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc` |
 | `client/index.html` | 578 | `1ec25be94513a85281dbf9f4fe9e91064b1c4c454dd9c8bb95ef6d86e829eb75` |
 | `client/tsconfig.json` | 430 | `d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971` |
-| `client/src/App.tsx` | 365,160 | `a82e74120073b7cf104c1725b31e825eec3c6218829afbabb254f4ac303b6499` |
+| `client/src/App.tsx` | 365,147 | `f4586be4a6c409024980f9edeb55dbed02a37227d65f1e8c5b578728b34a6ec5` |
 | `client/src/api.ts` | 935 | `b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69` |
 | `client/src/globals.d.ts` | 24 | `35d26ea66c86da9701e4f4b467913481ffeae910761cea34c775c5dacb7f8eaa` |
 | `client/src/main.tsx` | 1,151 | `300d8cb852036ce595743f0941fe91a34f16714730d40718ff6712e6d9253b2a` |
 | `client/src/theme.css` | 238,872 | `3ff24bfe8568dadec873f2cc9242c0acfa6c1aba0f2fceb2d615c2a47a414129` |
 | `server/tsconfig.json` | 343 | `5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5` |
-| `server/src/actions.ts` | 1,538,618 | `d20f1cc9d172780c26c77e01ad72f44124088dcdc665ba329dc1169444679d19` |
+| `server/src/actions.ts` | 1,541,145 | `0d85f91b2bd8fc3fefbd2a541a30421a4a516b32125950b6cc9af300ce485c2e` |
 | `server/src/schema.ts` | 5,763 | `86d7e49216a6e79cd5b889d2b562b9f963ef330a747ffe472c336a9985962b7d` |
 | `drizzle/0001_initial.sql` | 265 | `9d0ce3a4104592ad945fa542a9a987544fd27f214e2214f15af1b9d1c38ea8f4` |
 | `drizzle/0002_community_posts_and_tracking_requests.sql` | 577 | `02100464d255bdd784a66783fabb74dbf948e447115051f787ce0f8b25ff810a` |

@@ -201,3 +201,15 @@ Cold search: a cold nonexistent username answered honest not found before the fi
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 437 update, Dec 28 2026 Dhaka
+
+Sandbox copy about 23:16 Dhaka: board 803, Partial 621, Lifetime complete 182, counted 58,430, views 45,188,906, scanned 253,364. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible calendar lapse at Dec 29 06:00 Dhaka counted against continued flips.
+
+Flip defects found and fixed: fresh-end histories inside 2,500 remaining drained to sixty-three, every one inside 1,500 fetched within the hour, while fifty-seven more sit between 2,500 and 4,000 remaining at a median fetched age past eight hours on the routine thirty-second batch, and fifty-six stale-end histories inside 2,500 ordered ahead of them under the twenty-six hundred penalty although they land Partial however fast they finish. The stale ordering penalty now stands at forty-one hundred, and the sixty-second finish batch, its deeper limit, the one-cycle timeout or 502 retry and the ten-minute ordering penalty now reach the same 4,000 line. Bench order still seats nearer histories first, pace, gate and workers are unchanged, and every rule returns to normal after the deadline. English and Chinese methodology and the README sprint note name both changes. Baseline sandbox advance before the fix: sixteen jobs, fourteen incomplete histories progressing six to forty-eight scanned, five at zero on timeouts. Advance after the fix: eleven jobs on a degraded source, head histories progressing four to fifteen scanned, two zero-progress timeouts. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest temporarily unavailable on timeouts before the fix and honest not found after it, no fake not found. Cold first data inside three seconds remains NOT VERIFIED. Hardening recheck in sandbox: script username rejected by schema, script and javascript paste returned added 0 and invalid 1, nothing saved.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
