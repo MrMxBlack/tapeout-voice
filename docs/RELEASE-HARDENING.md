@@ -197,3 +197,15 @@ Cold nonexistent username honest not found. Hardening recheck: script username r
 GitHub package re-exported with regenerated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 444 update, Dec 29 2026 Dhaka
+
+Sandbox copy about 02:15 Dhaka: board 803, Partial 606, Lifetime complete 197, counted 60,342, views 45,524,049, scanned 268,317 after the baseline advance. Estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, not a promise, possible nine account calendar lapse at 06:00 Dhaka counted against flips. Sandbox writes do not ship.
+
+Flip defect found and fixed: thirty-seven stale-end incomplete histories with their older newest end eight to fourteen days back, eleven within fifteen hundred posts of their total at a median fetched age past sixteen hours, nearest three at zero, three and five remaining, sat behind fresh-end histories six thousand posts out under the flat sixty-one hundred stale ordering penalty, although one finish batch can complete them and their newest end then rechecks on the two-hour closest-stale cycle. A stale end inside fourteen days now adds sixteen hundred to the ordering distance; older stale ends keep sixty-one hundred, bench interleave, pace, gate and workers unchanged, normal order after the deadline. English and Chinese methodology and README name it. Advance after the fix: fifteen jobs, the three near-complete close-stale histories picked and landing history-complete, counted 60,418, scanned 268,468 in the sandbox copy.
+
+Cold nonexistent username honest not found; cold first data inside three seconds NOT VERIFIED. Hardening recheck: script username rejected by schema, script and javascript paste added 0 and invalid 1.
+
+GitHub package re-exported with regenerated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off, share list empty.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.

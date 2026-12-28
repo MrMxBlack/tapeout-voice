@@ -16076,7 +16076,43 @@ export const Actions = {
             && Date.now()-x.row.fetchedAt.getTime()<45*60*1000;
           const boundaryUrgency=left<=6000
             ? (staleDays===7 ? 700 : staleDays===6 ? 350 : 0) : 0;
-          return left + (staleDays>7 ? 6100 : 0)
+          // Sprint round Dec 29 about 02:15 Dhaka:
+          // sandbox copy board 803, 197 Lifetime
+          // complete and 606 Partial after the
+          // baseline advance, counted 60,342, views
+          // 45,524,049, scanned 268,317. The baseline
+          // started thirteen jobs, six head
+          // incomplete histories timing out with
+          // zero progress and six progressing eight
+          // to thirty-five scanned. Thirty-seven
+          // stale-end incomplete histories sit with
+          // their older newest end eight to fourteen
+          // days back, eleven of them within fifteen
+          // hundred posts of their total at a median
+          // fetched age past sixteen hours, the
+          // nearest three at zero, three and five
+          // posts remaining with that end ten to
+          // twelve days back. The flat sixty-one
+          // hundred stale penalty seated a history
+          // at its total behind fresh-end histories
+          // six thousand posts out, although one
+          // finish batch can complete it and its
+          // newest end then rechecks on the
+          // two-hour closest-stale cycle, while a
+          // stale end months back cannot flip until
+          // that quiet feed posts. A stale end
+          // inside fourteen days now adds sixteen
+          // hundred to the ordering distance
+          // instead, behind the fresh-end head
+          // inside fifteen hundred and ahead of the
+          // deeper fresh tier; older stale ends
+          // keep sixty-one hundred, bench
+          // interleave, pace, gate and workers are
+          // unchanged, and the normal order returns
+          // after the deadline.
+          const stalePenalty=staleDays>14 ? 6100
+            : staleDays>7 ? 1600 : 0;
+          return left + stalePenalty
             + (justTimedOut ? 2400 : 0) - boundaryUrgency;
         };
         const incomplete = eligible.filter(x=>x.row

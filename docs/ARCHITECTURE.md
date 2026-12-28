@@ -83,7 +83,7 @@ During the release sprint until before 08:00 Dhaka on Dec 29, 2026:
 - Background budget goes to counted Partial accounts.
 - Incomplete histories nearest finish come first.
 - Due history complete stale newest end rechecks interleave one in eight, and the bench holds that order for the whole scan run so a refresh cannot seat another stale place first.
-- Fresh-end incomplete histories within about 6,000 posts of their total take the 60 second finish batch, retry a timeout or source 502 stop after one schedule cycle, and order ahead of stale-end histories up to about 6,100 posts nearer their finish; a fresh-end history whose older newest end sits six or seven days back orders nearer still. Within 1,500 they also take the longer near batch.
+- Fresh-end incomplete histories within about 6,000 posts of their total take the 60 second finish batch, retry a timeout or source 502 stop after one schedule cycle, and order ahead of stale-end histories up to about 6,100 posts nearer their finish, while a stale end still inside fourteen days orders only about 1,600 posts further back; a fresh-end history whose older newest end sits six or seven days back orders nearer still. Within 1,500 they also take the longer near batch.
 - Stale recheck interval is tiered by older newest end age: 2, 4, 8 and 24 hours.
 - Lifetime complete accounts are not rechecked except those near the freshness boundary, older newest end six or seven days back, on a two hour cycle.
 - Found zero, likely only and waiting work pauses.
