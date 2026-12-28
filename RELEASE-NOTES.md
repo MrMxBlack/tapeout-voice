@@ -151,3 +151,15 @@ Cold search: a cold nonexistent username answered honest not found in about eigh
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 433 update, Dec 28 2026 Dhaka
+
+Production about 21:47 Dhaka: board 803, Partial 633, Lifetime complete 170, counted 57,283, views 45,115,025, scanned 243,527, eight accounts on the seven-day freshness boundary. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible eight account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips.
+
+Flip defect found and fixed: thirty-six fresh-end incomplete histories sit within 1,500 posts of their total, and the measured sandbox advance started twenty-three jobs of which twelve head incomplete histories timed out with zero progress, while sixteen fresh-end histories inside the same 1,500 line sat at fetched ages past an hour, some past a day, behind head places seventeen to thirty-seven. The one-cycle retry from round 432 re-seated the same timed-out head first every run, so the next fresh tier never paged while the head cursors kept failing. A near-finish fresh-end history that stopped on a timeout or a source 502 inside the last ten minutes now orders about seven hundred posts further back; it stays eligible and keeps its finish batch when a run reaches it, the starved fresh tier pages first, and the penalty lifts by itself after ten minutes or the deadline. A listing attempt that reaches the front of the gate and pace queue with under a second and a half of page budget left now stands down unsent instead of spending a paced start on a request that aborts on the deadline. English and Chinese methodology name the ordering penalty. Sandbox advance after the fix: twenty-two jobs, the starved fresh tier itself picked, two of those histories progressing, the rest mostly timeouts on a degraded source. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest not found, and a cold existing large account answered honest temporarily unavailable on timeouts, no fake not found. Cold first data inside three seconds remains NOT VERIFIED.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.

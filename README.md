@@ -51,7 +51,7 @@ Free public sources cannot prove literal 100 percent completeness. Deleted, priv
 
 ## Release sprint note
 
-Until before 08:00 Dhaka on Dec 29, 2026, discovery intake is frozen and scan budget is directed to counted Partial accounts nearest finish, with due stale newest end rechecks interleaved one in eight, the bench order held for the whole scan run, near-finish fresh-end histories on the longest finish batch, and a feed on such a history stopped on a timeout or a source 502 retrying after one schedule cycle instead of the full failure backoff. Searched usernames still get a first look. Mention leads are still stored for later discovery. Lifetime complete accounts near the freshness boundary, older newest end six or seven days back, keep a two hour recheck cycle so a newer post is caught before the label lapses.
+Until before 08:00 Dhaka on Dec 29, 2026, discovery intake is frozen and scan budget is directed to counted Partial accounts nearest finish, with due stale newest end rechecks interleaved one in eight, the bench order held for the whole scan run, near-finish fresh-end histories on the longest finish batch, and a feed on such a history stopped on a timeout or a source 502 retrying after one schedule cycle instead of the full failure backoff, and ordering about seven hundred posts further back for ten minutes after such a stop so the next fresh tier pages instead of the same head retrying every run. Searched usernames still get a first look. Mention leads are still stored for later discovery. Lifetime complete accounts near the freshness boundary, older newest end six or seven days back, keep a two hour recheck cycle so a newer post is caught before the label lapses.
 
 ## Setup and run
 

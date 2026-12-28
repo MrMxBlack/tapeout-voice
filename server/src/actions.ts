@@ -6081,6 +6081,26 @@ async function raceListingHosts(
             else maybeFail();
             return;
           }
+          // Sprint round Dec 28 about 21:55 Dhaka: the
+          // remaining-budget check in startAttempt ran
+          // before this attempt queued for a gate slot
+          // and its pace turn, so an attempt granted with
+          // under a second and a half of page budget left
+          // still fired its request, spent a paced start
+          // and a gate place, and aborted on the page
+          // deadline with nothing read. An attempt that
+          // reaches the front of the queue that late now
+          // stands down unsent, like the pause recheck
+          // above; an attempt already in flight may
+          // still land the page, and no host rests for a
+          // request that never left.
+          if(deadline-Date.now()<1500){
+            finishedCount++;
+            lastError=new Error("The operation timed out.");
+            if(finishedCount>=startedCount) finishErr(lastError);
+            else maybeFail();
+            return;
+          }
           const body=await load(host,controller.signal);
           if(settled) return;
           markListingHost(host,true);
@@ -15782,12 +15802,38 @@ export const Actions = {
         // places are fresh-end histories inside fifteen
         // hundred remaining, and stale-end histories
         // follow inside the same bench.
-        const remaining=(x:typeof eligible[number])=>
-          x.row && x.row.totalPosts!=null
-            ? Math.max(0, x.row.totalPosts - x.row.scanned)
-              + ((countedStaleDays?.get(x.name.toLowerCase())??0)>7
-                ? 1200 : 0)
-            : Number.MAX_SAFE_INTEGER;
+        // Sprint round Dec 28 about 21:55 Dhaka: board
+        // 803, 170 Lifetime complete and 633 Partial,
+        // thirty-six fresh-end histories within 1,500
+        // remaining, and the measured sandbox advance
+        // started twenty-three jobs of which twelve head
+        // incomplete histories timed out with zero
+        // progress, while sixteen fresh-end histories
+        // inside the same 1,500 line sat at fetched ages
+        // past an hour, some past a day, behind head
+        // places seventeen to thirty-seven. The one-cycle
+        // retry above re-seated the same timed-out head
+        // first every run, so the next fresh tier never
+        // paged while the head cursors kept failing. A
+        // near-finish fresh-end history that stopped on
+        // a timeout or a 502 inside the last ten minutes
+        // now orders seven hundred posts further back:
+        // it stays eligible and keeps its finish batch
+        // when a run reaches it, the starved fresh tier
+        // pages first, and the penalty lifts by itself
+        // after ten minutes or the deadline. Pace, gate,
+        // workers and caps are unchanged.
+        const remaining=(x:typeof eligible[number])=>{
+          if(!x.row || x.row.totalPosts==null)
+            return Number.MAX_SAFE_INTEGER;
+          const left=Math.max(0, x.row.totalPosts - x.row.scanned);
+          const staleDays=countedStaleDays?.get(x.name.toLowerCase())??0;
+          const justTimedOut=left<=1500 && staleDays<=7
+            && /timed out|timeout|HTTP 502/i.test(x.row.lastError??"")
+            && Date.now()-x.row.fetchedAt.getTime()<10*60*1000;
+          return left + (staleDays>7 ? 1200 : 0)
+            + (justTimedOut ? 700 : 0);
+        };
         const incomplete = eligible.filter(x=>x.row
           && effectiveState(x.row.scanState,x.row.repliesState)!=="complete")
           .map((x,i)=>({x,i}))
