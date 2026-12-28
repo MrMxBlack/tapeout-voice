@@ -9062,6 +9062,35 @@ try{
   const remainingMs=budgetMs-(Date.now()-innerStarted);
   if(cursorDead && !restarted && remainingMs>=15000)
     return continueOneInner(ctx,handle,limit,remainingMs,mode,true,false,finishBatch);
+  // Sprint round Dec 28 about 23:40 Dhaka: sandbox copy
+  // board 803, 185 Lifetime complete and 618 Partial by
+  // the stored snapshot, counted 58,609, views
+  // 45,200,664, scanned 255,053. The baseline advance
+  // started sixteen jobs; four incomplete histories
+  // advanced zero on a first-page timeout, and three of
+  // the four still held an incomplete other feed the
+  // job never touched, although a finish batch that
+  // timed out at its thirty-second first-page cap kept
+  // about half its sixty-second budget unspent. The
+  // movable-feed bypass only re-seated the account on
+  // the next run, so the head history waited a full
+  // cycle for the feed that could move. A sprint finish
+  // batch whose first page stops on a timeout or a
+  // source 502 now pages the other incomplete feed
+  // inside the same budget, once, the way a finished
+  // feed and a dead cursor already chain; the stopped
+  // feed keeps its stopped state and cursor, pace, gate
+  // and workers are unchanged, and the normal batch
+  // ending returns after the deadline.
+  const otherFeedState=mode==="posts"
+    ? cached.repliesState : cached.scanState;
+  if(inSprint() && finishBatch && !chained && !rateLimited
+    && /timed out|timeout|HTTP 502/i.test(rawMessage)
+    && otherFeedState!=="complete"
+    && waitingFeed!==(mode==="posts"?"replies":"posts")
+    && remainingMs>=15000)
+    return continueOneInner(ctx,handle,limit,remainingMs,
+      mode==="posts"?"replies":"posts",restarted,true,finishBatch);
   const row=await readCache(ctx,key);
   // Round 187: the failure message names the cause. The
   // generic wording hid HTTP 429 from the advance run's

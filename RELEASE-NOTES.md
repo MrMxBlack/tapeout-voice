@@ -213,3 +213,15 @@ Cold search: a cold nonexistent username answered honest temporarily unavailable
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 438 update, Dec 28 2026 Dhaka
+
+Sandbox copy about 23:40 Dhaka: board 803, Partial 618, Lifetime complete 185, counted 58,609, views 45,200,664, scanned 255,053. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible calendar lapse at Dec 29 06:00 Dhaka counted against continued flips.
+
+Flip defect found and fixed: the baseline sandbox advance started sixteen jobs and four incomplete histories advanced zero on a first-page timeout; three of the four still held an incomplete other feed the job never touched, although a finish batch timing out at its thirty-second first-page cap kept about half its sixty-second budget unspent, and the movable-feed bypass only re-seated the account on the next run. A sprint finish batch whose first page stops on a timeout or a source 502 now pages the other incomplete feed inside the same budget, once, unless that feed is the one waiting on a lagging newest end; the stopped feed keeps its stopped state and cursor, pace, gate and workers are unchanged, and the normal batch ending returns after the deadline. English and Chinese methodology and the README sprint note name the chained feed. Advance after the fix: fifteen jobs, thirteen incomplete histories progressing, the only zero-progress incomplete history main-complete with no other feed to chain, board 803 with 618 Partial, 185 Lifetime, counted 58,645, views 45,201,258, scanned 255,711 in the sandbox copy. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest temporarily unavailable on timeouts before the fix and honest not found after it, no fake not found. Cold first data inside three seconds remains NOT VERIFIED. Hardening recheck in sandbox: script username rejected by schema, script and javascript paste returned added 0 and invalid 1, nothing saved.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.

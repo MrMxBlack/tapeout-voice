@@ -173,3 +173,15 @@ Audit: nav 200, console errors 0, broken images 0, mobile overflow 0, cold launc
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 438 update, Dec 28 2026 Dhaka
+
+Sandbox copy about 23:40 Dhaka: board 803, Partial 618, Lifetime complete 185, counted 58,609, views 45,200,664, scanned 255,053. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible calendar lapse at Dec 29 06:00 Dhaka counted against continued flips.
+
+Flip defect found and fixed: baseline sandbox advance sixteen jobs, four incomplete histories at zero on a first-page timeout, three of them holding an incomplete other feed the job never touched while about half the finish budget sat unspent. A sprint finish batch whose first page stops on a timeout or a source 502 now pages the other incomplete feed inside the same budget, once, unless that feed waits on a lagging newest end. English and Chinese methodology updated. Advance after: fifteen jobs, thirteen incomplete histories progressing, only zero main-complete, counted 58,645, scanned 255,711 in the sandbox copy. Sandbox writes do not ship.
+
+Cold nonexistent username honest temporarily unavailable before the fix and honest not found after it. Hardening recheck: script username rejected by schema, script and javascript paste added 0 and invalid 1.
+
+GitHub package re-exported with regenerated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
