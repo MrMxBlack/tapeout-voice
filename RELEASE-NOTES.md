@@ -113,3 +113,15 @@ Cold search: person RSS race starts at about 1.2 seconds instead of two. A cold 
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 430 update, Dec 28 2026 Dhaka
+
+Sandbox copy about 20:19 Dhaka: board 803, Partial 645, Lifetime complete 158, counted 56,085, views 44,803,734, scanned 233,918. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible nine account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips.
+
+Flip change superseding round 429: stale stamps ran thirty-eight in the last hour against twenty-seven incomplete stamps, eleven stale tops due and no boundary account due, while only seventeen of the first thirty incomplete places held both newest ends fresh at the four hundred ordering penalty. The stale ordering penalty is now twelve hundred, so all thirty head incomplete places are fresh-end histories within 1,500 posts of their total and flip the moment the history lands. One stale place now interleaves seven incomplete histories, one in eight, in English and Chinese methodology; boundary Lifetime accounts still sort ahead of every stale top, so the two-hour boundary wave keeps first claim on stale places. Sandbox advance after: 20 jobs, counted 56,086, views 44,803,780, scanned 234,026 in the sandbox copy. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest not found in about 10.4 seconds including tool overhead. Cold first data inside three seconds remains NOT VERIFIED.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.

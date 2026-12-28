@@ -147,3 +147,15 @@ Cold search: person RSS race starts at about 1.2 seconds instead of two. A cold 
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 430 update, Dec 28 2026 Dhaka
+
+Sandbox copy about 20:19 Dhaka: board 803, Partial 645, Lifetime complete 158, counted 56,085, views 44,803,734, scanned 233,918, incomplete histories 475, stale due eleven, boundary Lifetime twenty-four with none due, stale stamps thirty-eight in the last hour against twenty-seven incomplete stamps.
+
+Flip change superseding round 429 one in six: stale ordering penalty four hundred to twelve hundred, so all thirty head incomplete places are fresh-end histories within 1,500 remaining instead of seventeen; one stale place interleaves seven incomplete histories, one in eight, English and Chinese methodology updated. Boundary accounts sort ahead of stale tops by older end age, keeping first claim on stale places inside their two-hour cycle. Pace, gate, workers, finish batch within 600, near batch within 1,500 and 1.2 second RSS race unchanged. Sandbox advance after: 20 jobs, fresh head histories advanced about twelve to nineteen scanned, counted 56,086, scanned 234,026 in the sandbox copy. Sandbox writes do not ship.
+
+Cold nonexistent username honest not found in about 10.4 seconds including tool overhead. Audit: nav 200, console errors 0, broken images 0, mobile overflow 0, cold launch about 3.4 seconds. Probe: English and Chinese methodology one in eight, no suggestion list on typing, RECENT cap two in code, one-post profile Lifetime complete on board.
+
+GitHub package re-exported with regenerated manifest and secret scan rerun on the export. Push remains the main agent step to the private repository. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.

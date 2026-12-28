@@ -15741,11 +15741,28 @@ export const Actions = {
         // distance only; the raw remaining still sizes
         // the near batch below and no account leaves
         // the bench.
+        // Sprint round Dec 28 about 20:19 Dhaka: board
+        // 803, 158 Lifetime and 645 Partial in the
+        // sandbox copy, 475 incomplete histories, 82
+        // within fifteen hundred posts of their total
+        // and 44 of those holding both newest ends
+        // fresh. At a four hundred ordering penalty
+        // only seventeen of the first thirty incomplete
+        // places were fresh-end histories, because the
+        // nearest raw remaining sat on stale ends
+        // eleven to fifty-eight days back, and those
+        // histories land Partial however fast they
+        // finish. A fresh-end history flips the moment
+        // it lands, so the stale ordering penalty now
+        // stands at twelve hundred: all thirty head
+        // places are fresh-end histories inside fifteen
+        // hundred remaining, and stale-end histories
+        // follow inside the same bench.
         const remaining=(x:typeof eligible[number])=>
           x.row && x.row.totalPosts!=null
             ? Math.max(0, x.row.totalPosts - x.row.scanned)
               + ((countedStaleDays?.get(x.name.toLowerCase())??0)>7
-                ? 400 : 0)
+                ? 1200 : 0)
             : Number.MAX_SAFE_INTEGER;
         const incomplete = eligible.filter(x=>x.row
           && effectiveState(x.row.scanState,x.row.repliesState)!=="complete")
@@ -15775,13 +15792,27 @@ export const Actions = {
         // incomplete histories; the stale share still
         // covers the measured due flow and the
         // boundary wave inside its two hours.
+        // Sprint round Dec 28 about 20:19 Dhaka: stale
+        // stamps still ran thirty-eight in the last
+        // hour against twenty-seven incomplete stamps
+        // in the sandbox copy, with eleven stale tops
+        // due and no boundary Lifetime account due,
+        // because a stale recheck job is shorter than
+        // a history batch and the first worker wave
+        // took two stale places of seven. One stale
+        // place now interleaves seven incomplete
+        // histories, one in eight; boundary accounts
+        // still sort ahead of every stale top by older
+        // end age, so the two-hour boundary wave keeps
+        // first claim on the stale places, and pace,
+        // gate and workers are unchanged.
         const sprintBench:typeof eligible=[];
         let si=0, ii=0;
         while(sprintBench.length<159
           && (si<staleTop.length || ii<incomplete.length)){
           const stale=staleTop[si];
           if(stale){ sprintBench.push(stale); si++; }
-          for(let k=0;k<5 && ii<incomplete.length
+          for(let k=0;k<7 && ii<incomplete.length
             && sprintBench.length<159;k++){
             const next=incomplete[ii];
             if(next) sprintBench.push(next);
