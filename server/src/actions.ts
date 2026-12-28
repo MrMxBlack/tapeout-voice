@@ -16121,13 +16121,40 @@ export const Actions = {
         // end age, so the two-hour boundary wave keeps
         // first claim on the stale places, and pace,
         // gate and workers are unchanged.
+        // Sprint round Dec 29 about 01:55 Dhaka:
+        // sandbox copy board 803, 195 Lifetime
+        // complete and 608 Partial after the baseline
+        // advance, counted 60,075, views 45,384,213,
+        // scanned 266,725. The baseline advance
+        // started sixteen jobs, two of them stale
+        // rechecks, seven incomplete histories timing
+        // out with zero progress on a degraded source.
+        // History-complete accounts stamped thirty-two
+        // in the last hour, twenty-one of the
+        // twenty-four boundary accounts among them,
+        // while the due flow of every boundary and
+        // fourteen-day stale account together runs
+        // about thirty an hour and the one-in-eight
+        // share seats about sixty stale places an
+        // hour, so the extra places reach quiet
+        // accounts fifteen or more days back whose
+        // recheck cannot flip the label until that
+        // feed posts. One stale place now interleaves
+        // eleven incomplete histories, one in twelve;
+        // boundary and closest stale accounts still
+        // sort first and keep first claim on the
+        // roughly forty stale places an hour that
+        // remain, the freed places page incomplete
+        // histories nearest finish, and pace, gate
+        // and workers are unchanged. The normal order
+        // returns after the deadline.
         const sprintBench:typeof eligible=[];
         let si=0, ii=0;
         while(sprintBench.length<159
           && (si<staleTop.length || ii<incomplete.length)){
           const stale=staleTop[si];
           if(stale){ sprintBench.push(stale); si++; }
-          for(let k=0;k<7 && ii<incomplete.length
+          for(let k=0;k<11 && ii<incomplete.length
             && sprintBench.length<159;k++){
             const next=incomplete[ii];
             if(next) sprintBench.push(next);

@@ -275,3 +275,15 @@ Cold search: a cold nonexistent username answered honest temporarily unavailable
 GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
 
 Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
+
+## Round 443 update, Dec 29 2026 Dhaka
+
+Sandbox copy about 01:55 Dhaka: board 803, Partial 608, Lifetime complete 195, counted 60,075, views 45,384,213, scanned 266,725 after the baseline advance. Deadline estimate stays about 180 to 220 Lifetime complete by 08:00 Dhaka Dec 29, estimate not promise, with the possible nine account calendar lapse at Dec 29 06:00 Dhaka counted against continued flips. Sandbox writes do not ship.
+
+Flip defect found and fixed: the baseline sandbox advance started sixteen jobs, two of them stale rechecks, seven incomplete histories timing out with zero progress on a degraded source. History-complete accounts stamped thirty-two in the last hour, twenty-one of the twenty-four boundary accounts among them, while the due flow of every boundary and fourteen-day stale account together runs about thirty an hour and the one-in-eight stale share seats about sixty stale places an hour, so the extra places reached quiet accounts fifteen or more days back whose recheck cannot flip the label until that feed posts. One stale place now interleaves eleven incomplete histories, one in twelve; boundary and closest stale accounts still sort first and keep first claim on the roughly forty stale places an hour that remain, the freed places page incomplete histories nearest finish, pace, gate and workers are unchanged, and the normal order returns after the deadline. English and Chinese methodology and the README sprint note name the change. Advance after the fix: thirteen jobs, one stale recheck, the due six-day boundary account, and twelve incomplete histories, board 803 with 608 Partial, 195 Lifetime, counted 60,077, views 45,384,278, scanned 266,785 in the sandbox copy. Sandbox writes do not ship; production gain NOT VERIFIED yet.
+
+Cold search: a cold nonexistent username answered honest not found on the listing source. Cold first data inside three seconds remains NOT VERIFIED. Hardening recheck in sandbox: script username rejected by schema, script and javascript paste returned added 0 and invalid 1, nothing saved.
+
+GitHub package re-exported with updated manifest and secret scan rerun before the next push to the private repository. Public link stays off, share list empty.
+
+Still NOT VERIFIED: real phone PNG download into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain from this round, flip rate holding to the deadline.
