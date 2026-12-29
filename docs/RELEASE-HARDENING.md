@@ -221,3 +221,15 @@ Schedules: lifetime every two minutes and discovery every six hours enabled once
 Audit nav 200, console errors 0, broken images 0, mobile overflow 0, cold launch about 10.5 seconds in harness. GitHub package re-exported, manifest regenerated, secret scan rerun, push is the main agent step to the private repository.
 
 Still NOT VERIFIED: real phone PNG into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain, flip rate to deadline.
+
+## Round 450 update, Dec 29 2026 Dhaka
+
+Final audit preparation. Theme refinement CSS only: ivory editorial leaderboard band, navy methodology band, warm add panel, teal profile, plum navy hero with gold top rule. Probe defects fixed: legacy transparent rules held the bands unpainted and the board heading dark on dark; id selectors now carry the bands, phone leaderboard and Chinese hero eye checked.
+
+Sprint start production about 17:44 Dhaka Dec 28: board 803, Lifetime 130, Partial 673, counted 52,816, views 43,981,984, scanned 218,074. Now sandbox about 04:43 Dhaka Dec 29: board 803, Partial 598, Lifetime 205, counted 61,739, views 46,054,010, scanned 282,968. Net about plus 75 Lifetime flips. Sandbox writes do not ship.
+
+Checks: cold nonexistent honest temporarily unavailable on timeouts, script username rejected, script and javascript paste added 0 invalid 2, manual mismatched username rejected, tracking duplicate true case-insensitive, audit nav 200 console errors 0 overflow 0, schedules lifetime every two minutes and discovery every six hours enabled once each, public link null share empty owner step only.
+
+GitHub package re-exported, manifest regenerated, secret scan rerun on the export. Push waiting on a system approval card, not claimed as pushed. Public link stays off.
+
+Still NOT VERIFIED: real phone PNG into gallery, real phone copy into X, landscape, large font, offline recovery, public traffic scale, database busy at public scale, cold first data inside three seconds, MrKqyre posts after Dec 15, production gain, flip rate to deadline.

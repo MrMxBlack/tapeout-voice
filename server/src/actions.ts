@@ -16071,9 +16071,36 @@ export const Actions = {
           // interleave, pace, gate and workers are
           // unchanged, and the normal order returns
           // after the deadline.
+          // Sprint round Dec 29 about 02:50 Dhaka:
+          // sandbox copy board 803, 198 Lifetime
+          // complete and 605 Partial, counted 60,804,
+          // views 45,561,995, scanned 272,226. The
+          // baseline advance started thirteen jobs,
+          // twelve incomplete histories progressing
+          // six to fifty-two scanned except two at
+          // zero on a timeout, and two close stale
+          // rechecks with no flip. Sixty fresh-end
+          // histories inside 6,000 remaining carry a
+          // timeout error, ten of them stamped
+          // forty-five to fifty-four minutes ago, so
+          // the forty-five-minute penalty window had
+          // just expired and that cluster re-seated
+          // in incomplete places fifteen to
+          // twenty-seven ahead of thirty-three
+          // fresh-end histories between 3,000 and
+          // 4,000 remaining fetched over nine hours
+          // ago. The penalty window now stands at
+          // seventy-five minutes, so the timed-out
+          // cluster orders behind the starved fresh
+          // tier until that tier has paged; a
+          // progressing head keeps its place,
+          // boundary urgency still offsets part of
+          // the penalty, bench interleave, pace,
+          // gate and workers are unchanged, and the
+          // normal order returns after the deadline.
           const justTimedOut=left<=6000 && staleDays<=7
             && /timed out|timeout|HTTP 502/i.test(x.row.lastError??"")
-            && Date.now()-x.row.fetchedAt.getTime()<45*60*1000;
+            && Date.now()-x.row.fetchedAt.getTime()<75*60*1000;
           const boundaryUrgency=left<=6000
             ? (staleDays===7 ? 700 : staleDays===6 ? 350 : 0) : 0;
           // Sprint round Dec 29 about 02:15 Dhaka:

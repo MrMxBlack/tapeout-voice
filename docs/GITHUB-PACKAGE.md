@@ -1,19 +1,19 @@
 # GitHub package
 
-Prepared Dec 28, 2026, Dhaka time.
+Prepared Dec 29, 2026, Dhaka time. Final export of the exact current light theme build, round 455 final audit.
 
-Rule: upload only what needs uploading. Do not upload private data. Nothing in this package was pushed by the builder. The exact 45 files are exported to workspace/tapeout-voice-github/ preserving paths, verified by count, bytes and hash, for the main agent to push to the private repository MrMxBlack/tapeout-voice. Start private.
+Rule: upload only what needs uploading. Do not upload private data. Nothing in this package was pushed by the builder. The exact 45 files are exported to workspace/tapeout-voice-github/ preserving paths, verified by count, bytes and hash, for the main agent to push once to the private repository MrMxBlack/tapeout-voice and confirm the commit. Start private. The parent push attempt session disappeared and the repository head was still verified at commit 6efe2c1, so no push is claimed.
 
 ## Upload list
 
 Upload exactly 45 files.
 
-Total package size: 2,644,211 bytes.
+Total package size: 3,376,168 bytes.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
-| `README.md` | 8,076 | `dac3dbfca96150fb418e67efa1f0b79df3de2dc6daf8c324ad1a95e0412685c3` |
-| `RELEASE-NOTES.md` | 52,715 | `cc27589c2c0979da20dcf28a8e3c73bcc4ffae84e14cd7f7754f334a280d684e` |
+| `README.md` | 8,078 | `7afb17ad76b84ac12bff315a4407ec214746e2cf36b4d314db6900f5cd846e3c` |
+| `RELEASE-NOTES.md` | 75,335 | `10444edeb694a72669cac4318571b7d821c25e88186763741776b0c89a38a697` |
 | `.gitignore` | 598 | `6e2d9773eb165fbaa982ec876a8b11a3d4f8015491979099e44f15b513907238` |
 | `.env.example` | 191 | `81c6cc04f91fd5aba8900699147ef86403a902f2237b1d87b923e09d0ce2f6f0` |
 | `package.json` | 947 | `e9569b371ab939f6fbd3c27d7abf2a5d3d1d568607c81098359b3433aa631078` |
@@ -24,20 +24,20 @@ Total package size: 2,644,211 bytes.
 | `icon.webp` | 30,390 | `2fd1fe131b3a59c35b4aafa30bfdbb16582903a49024035b42858e5685d59344` |
 | `docs/ARCHITECTURE.md` | 7,440 | `7616322ec726f41d5a9f311bc219b8b3d1ccfb2bfe7f2f45519f7081898f84c2` |
 | `docs/METHODOLOGY.md` | 3,066 | `d8ae0d5f396637e886f251b28dd3f58a930ddce5401479dc453d7874740eb769` |
-| `docs/RELEASE-HARDENING.md` | 32,286 | `96ec0e15977d9c69bb9b1729896cc45855d8b08b1347b2adb07862929cc091c5` |
-| `docs/GITHUB-PACKAGE.md` | 9,002 | self hash omitted |
-| `docs/screenshots/home-desktop.png` | 131,166 | `ca1ec0d1602c092c41805a0fd1ea8f99aaf5be162f3219d600ee20e8a007add0` |
-| `docs/screenshots/home-mobile.png` | 174,241 | `998c0de206ee3e0cea1f402134901a2b4ed1ad4dcdf722213cfea992b8aa1acb` |
+| `docs/RELEASE-HARDENING.md` | 33,860 | `1a9b79a4180ae7efff4724fbb75cedf821f092ff38971497418d816c29804e5b` |
+| `docs/GITHUB-PACKAGE.md` | 9,429 | self hash omitted |
+| `docs/screenshots/home-desktop.png` | 455,190 | `90e03ba39aee4dd52ba96d096816ba5d2c092812bf3ec00e898679cab1f06497` |
+| `docs/screenshots/home-mobile.png` | 498,353 | `b7e208aeaa4b705aa6edfdcde416f54a691d7d579cd40e323a19553b43df2033` |
 | `client/build.mjs` | 361 | `e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc` |
 | `client/index.html` | 578 | `1ec25be94513a85281dbf9f4fe9e91064b1c4c454dd9c8bb95ef6d86e829eb75` |
 | `client/tsconfig.json` | 430 | `d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971` |
-| `client/src/App.tsx` | 366,536 | `f8313dc01154593e57909b577569ec64863c13da01bcd0371289724870c7003d` |
+| `client/src/App.tsx` | 366,538 | `910b8991619a7899660fb3085cd64db082f80a04bb656a5173b12917832f8c25` |
 | `client/src/api.ts` | 935 | `b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69` |
 | `client/src/globals.d.ts` | 24 | `35d26ea66c86da9701e4f4b467913481ffeae910761cea34c775c5dacb7f8eaa` |
 | `client/src/main.tsx` | 1,151 | `300d8cb852036ce595743f0941fe91a34f16714730d40718ff6712e6d9253b2a` |
-| `client/src/theme.css` | 238,872 | `3ff24bfe8568dadec873f2cc9242c0acfa6c1aba0f2fceb2d615c2a47a414129` |
+| `client/src/theme.css` | 296,678 | `d1499d1b07a31de89eb6f6e8a8b9bef04d29f2e1184f4181d788a77c7f65da18` |
 | `server/tsconfig.json` | 343 | `5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5` |
-| `server/src/actions.ts` | 1,553,029 | `7fc2991c6b21a79f10a3c2a54e40e6db3bde6cc300111615ddf6939d2c725ea1` |
+| `server/src/actions.ts` | 1,554,419 | `11b2185f53cf8aa6c6c9ecf037fc1691494727882d8278ab2e69b32dc124eefd` |
 | `server/src/schema.ts` | 5,763 | `86d7e49216a6e79cd5b889d2b562b9f963ef330a747ffe472c336a9985962b7d` |
 | `drizzle/0001_initial.sql` | 265 | `9d0ce3a4104592ad945fa542a9a987544fd27f214e2214f15af1b9d1c38ea8f4` |
 | `drizzle/0002_community_posts_and_tracking_requests.sql` | 577 | `02100464d255bdd784a66783fabb74dbf948e447115051f787ce0f8b25ff810a` |
@@ -60,10 +60,10 @@ Total package size: 2,644,211 bytes.
 
 ## Screenshots
 
-- `docs/screenshots/home-desktop.png`: 1440 by 900 PNG, desktop home screen, release sprint snapshot.
-- `docs/screenshots/home-mobile.png`: 780 by 1516 PNG, phone home screen, release sprint snapshot.
+- `docs/screenshots/home-desktop.png`: 1440 by 900 PNG, desktop home screen, final light theme build, Dec 29, 2026 Dhaka audit capture.
+- `docs/screenshots/home-mobile.png`: 780 by 1688 PNG, phone home screen, final light theme build, Dec 29, 2026 Dhaka audit capture.
 
-Screenshot numbers are dated Dec 28, 2026 and will change as scans continue. Screenshots show the public home screen only, with no private account data.
+Screenshot numbers are dated Dec 29, 2026 and will change as scans continue. Screenshots show the public home screen only, with no private account data.
 
 ## Excluded from upload
 
@@ -94,7 +94,7 @@ Patterns checked with zero hits:
 - GitHub token shape.
 - OpenAI style key shape.
 - AWS access key shape.
-- Bearer token value.
+- Bearer value.
 - Secret assignment for API key, access token, refresh token, client secret, password or private key.
 - Environment variable reference in source.
 - Email address.
@@ -105,7 +105,7 @@ Private term scan:
 - Other personal platform handles checked: 0 hits.
 - Owner location terms checked: 0 hits.
 - Mail provider term checked: 0 hits.
-- Owner public X handle: 64 hits in source seed, starter and comments. This is public project data already shown by the website, but owner approval is still required before making the repository public. If approval is not given, remove or redact seed and starter references before public release and accept the product change that follows.
+- Owner public X handle: 85 hits in source seed, starter, comments and release notes. This is public project data already shown by the website, but owner approval is still required before making the repository public. If approval is not given, remove or redact seed and starter references before public release and accept the product change that follows.
 
 Public X handles also appear in counting signals, seed posts and starter account logic. Those are needed for the counting rules and are public project data, not credentials.
 
@@ -119,7 +119,7 @@ These cannot be exported in this package and are named plainly:
 - Hosted runtime that serves the client, runs server actions and provides SQLite storage.
 - Scheduler definitions, scheduler state and run history. Cadence and action names are documented in README only.
 - Production database rows, including profile cache, mention leads, tracking requests, manual entries, likely decisions, listing state and board snapshot.
-- Public link state, share list and hosted account state.
+- Public link state, share list and hosted account state. Public link is null and the share list is empty; turning it on is the owner step only.
 - Audit and probe sessions.
 - Internal data plan, builder instructions and chat reports.
 - Build output and dependency installation state.
@@ -128,7 +128,7 @@ Because the hosted SDK is missing, a plain clone outside the hosted runtime will
 
 ## Push rule
 
-- Push only the 45 files listed above.
+- Push only the 45 files listed above, once, and confirm the commit.
 - Start with a private repository.
 - Do not make anything public until owner visibility choice.
 - No license file is included yet. License choice remains an owner decision.

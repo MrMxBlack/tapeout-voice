@@ -5383,3 +5383,1289 @@ input, textarea, select, .form-card input, .add-panel textarea,
 #add-post textarea, #add-post.add-panel { background: #04150f !important; }
 #add-post.add-panel { background: rgb(2 11 7 / 0.66) !important; border-top: 3px solid var(--copper) !important; }
 #add-post textarea { color: var(--ivory) !important; border: 1px solid var(--border) !important; }
+
+/* Round 447 design pass, owner order Dec 29 03:11 Dhaka: the theme
+   read monotonous, every section the same framed panel. Same dark
+   circuit identity, new rhythm per section: sticky glass masthead
+   with pill nav, hero as a lit stage with the search and totals as
+   an elevated console beside the headline on desktop, leaderboard
+   as podium cards over quiet rows, profile with a nameplate band
+   and tiled stats, chart on its own tinted field, share card
+   presented like a certificate, forms split by accent, methodology
+   as editorial columns. Readability, Partial honesty, phone first. */
+body {
+  background-color: #020b07;
+  background-image:
+    radial-gradient(52rem 30rem at 85% -6rem, rgb(46 230 168 / 0.13), transparent 62%),
+    radial-gradient(40rem 26rem at -10% 22rem, rgb(255 138 60 / 0.09), transparent 60%),
+    linear-gradient(var(--trace) 1px, transparent 1px),
+    linear-gradient(90deg, var(--trace) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  background-attachment: fixed, fixed, scroll, scroll;
+}
+.main-shell { padding-top: 1rem; }
+
+/* Masthead: sticky glass bar, language as segmented control. */
+.masthead {
+  position: sticky; top: 0.6rem; z-index: 40;
+  border: 1px solid rgb(46 230 168 / 0.22) !important;
+  border-radius: 16px; padding: 0.7rem 1rem !important;
+  background: rgb(3 18 12 / 0.82) !important;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45) !important;
+  align-items: center;
+}
+.masthead .serif { font-size: 1.55rem; letter-spacing: -0.01em; }
+.gate-mark svg { width: 44px; height: 29px; }
+.masthead [role="group"] {
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.2rem; background: rgb(2 11 7 / 0.7);
+}
+.masthead [role="group"] button {
+  border-radius: 999px; min-height: 2.5rem; padding: 0.3rem 0.85rem;
+  text-decoration: none !important;
+}
+.masthead [role="group"] button[aria-pressed="true"] {
+  background: var(--signal); color: #032117 !important; font-weight: 800;
+}
+
+/* Nav: floating pills, not ruled cells. */
+.site-nav {
+  border-bottom: none !important; margin-top: 1rem;
+  display: flex; gap: 0.55rem; align-items: center;
+}
+.navlink {
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.65rem 1.05rem !important; background: rgb(7 35 27 / 0.55);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.navlink + .navlink { border-left: 1px solid var(--border); padding-left: 1.05rem; }
+@media (hover: hover) {
+  .navlink:hover { background: rgb(46 230 168 / 0.14); border-color: rgb(46 230 168 / 0.5); color: var(--ivory); }
+}
+.dateline { margin-left: auto; }
+
+/* Hero: lit stage, console card for search and totals. */
+.hero-panel {
+  border: 1px solid rgb(46 230 168 / 0.2) !important;
+  border-top: 1px solid rgb(46 230 168 / 0.2) !important;
+  border-radius: 24px; margin-top: 1.2rem;
+  padding: 2rem 1.4rem 1.6rem !important;
+  background:
+    radial-gradient(34rem 20rem at 100% 0%, rgb(255 138 60 / 0.14), transparent 60%),
+    radial-gradient(30rem 22rem at 0% 110%, rgb(46 230 168 / 0.12), transparent 62%),
+    linear-gradient(160deg, rgb(10 46 34 / 0.92), rgb(2 11 7 / 0.94) 68%) !important;
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.5) !important;
+}
+.hero-copy h1 { font-size: clamp(2.5rem, 10.5vw, 4.4rem); }
+.hero-copy > p:first-of-type { border-left: none; padding-left: 0; font-size: 1.06rem; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; border-top: none; }
+.hero-facts span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.hero-action {
+  border-radius: 18px !important; border-top: 1px solid rgb(46 230 168 / 0.35) !important;
+  background:
+    linear-gradient(180deg, rgb(10 46 34 / 0.85), rgb(3 16 11 / 0.96)) !important;
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(242 235 217 / 0.08) !important;
+  padding: 1.4rem 1.25rem 1.25rem;
+}
+.search-form { gap: 0.6rem; }
+.hero-panel .search-input { border-radius: 12px !important; min-height: 3.8rem; }
+.hero-panel .btn-primary {
+  border-radius: 12px !important; min-height: 3.8rem;
+  background: linear-gradient(180deg, #5cf0bc, var(--signal)) !important;
+  box-shadow: 0 10px 24px rgb(46 230 168 / 0.28);
+}
+.recent-pill {
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.45rem 0.85rem !important; background: rgb(46 230 168 / 0.07);
+}
+.totals-grid { gap: 0.9rem; }
+.totals-stat {
+  border: 1px solid rgb(46 230 168 / 0.16); border-radius: 14px;
+  background: rgb(2 11 7 / 0.55); padding: 0.85rem 0.9rem 0.7rem;
+}
+.totals-stat + .totals-stat { border-left: 1px solid rgb(46 230 168 / 0.16); }
+.totals-stat:nth-child(1) { border-top: 3px solid var(--signal); }
+.totals-stat:nth-child(2) { border-top: 3px solid var(--copper); }
+.totals-stat:nth-child(3) { border-top: 3px solid #7dd8c3; }
+.totals-band .totals-num { font-size: clamp(1.35rem, 5.6vw, 1.9rem); }
+.totals-label { border-top: none; }
+.totals-ledger {
+  border: 1px dashed rgb(169 191 174 / 0.35); border-radius: 12px;
+  padding: 0.8rem 0.95rem; background: rgb(2 11 7 / 0.4);
+}
+@media (min-width: 64rem) {
+  .hero-panel { padding: 3rem 2.6rem 2.4rem !important; }
+  .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 2.6rem; align-items: start; }
+  .hero-copy h1 { font-size: clamp(3.6rem, 5.6vw, 5rem); max-width: 12ch; }
+  .hero-action { position: sticky; top: 6.5rem; }
+}
+
+/* Leaderboard: open stage, podium top three, quiet card rows. */
+.board-panel {
+  border: none !important; background: transparent !important;
+  box-shadow: none !important; padding: 0.4rem 0 0 !important;
+  margin-top: 3.6rem;
+}
+.board-panel > h2 {
+  font-size: clamp(2.1rem, 7vw, 3rem); display: flex; align-items: center; gap: 1rem;
+}
+.board-panel > h2::after {
+  content: ""; flex: 1; height: 2px;
+  background: linear-gradient(90deg, var(--copper), rgb(46 230 168 / 0.25), transparent);
+}
+#board-search { border-radius: 14px !important; min-height: 3.4rem; font-size: 1.05rem; }
+.board-controls {
+  border-radius: 999px; padding: 0.3rem 0.6rem;
+  background: rgb(7 35 27 / 0.7); width: fit-content; max-width: 100%;
+}
+.sort-tab { border-radius: 999px; padding: 0.45rem 0.9rem; border-bottom: none !important; }
+.sort-tab[aria-pressed="true"] { background: var(--copper); color: #2a1402 !important; font-weight: 800; }
+.board-list { border-bottom: none !important; display: grid; gap: 0.7rem; }
+#leaderboard ol > li { border-top: none !important; }
+#leaderboard .board-row {
+  border: 1px solid rgb(46 230 168 / 0.14); border-radius: 16px;
+  background: rgb(7 35 27 / 0.42); padding: 1rem 1rem !important;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+#leaderboard ol > li:nth-child(even):not(:nth-child(2)) .board-row { background: rgb(7 35 27 / 0.42); }
+#leaderboard ol > li:nth-child(1) .board-row {
+  background: linear-gradient(135deg, rgb(255 138 60 / 0.2), rgb(7 35 27 / 0.85) 62%) !important;
+  border-color: rgb(255 138 60 / 0.55);
+  box-shadow: 0 22px 44px rgb(0 0 0 / 0.42) !important;
+  padding: 1.35rem 1.15rem !important;
+}
+#leaderboard ol > li:nth-child(2) .board-row {
+  background: linear-gradient(135deg, rgb(46 230 168 / 0.16), rgb(7 35 27 / 0.8) 62%);
+  border-color: rgb(46 230 168 / 0.45); box-shadow: none;
+}
+#leaderboard ol > li:nth-child(3) .board-row {
+  background: linear-gradient(135deg, rgb(125 216 195 / 0.12), rgb(7 35 27 / 0.8) 62%);
+  border-color: rgb(125 216 195 / 0.4); box-shadow: none;
+}
+@media (hover: hover) {
+  #leaderboard .board-row:hover {
+    background: rgb(10 46 34 / 0.75); border-color: rgb(46 230 168 / 0.45);
+    transform: translateY(-1px);
+  }
+}
+#leaderboard .rank-medal { border-radius: 14px !important; }
+#leaderboard .rank-medal::after { display: none; }
+.board-secondary { border-top: 1px dotted rgb(169 191 174 / 0.3); }
+@media (min-width: 64rem) {
+  .board-list { grid-template-columns: 1fr 1fr; column-gap: 0.9rem; }
+  #leaderboard ol > li:nth-child(1) { grid-column: 1 / -1; }
+}
+
+/* Profile: nameplate band, tiled stats, quote best post. */
+.profile-section {
+  border: 1px solid rgb(46 230 168 / 0.2); border-top: 1px solid rgb(46 230 168 / 0.2);
+  border-radius: 24px; padding: 1.4rem 1.15rem 1.6rem;
+  background:
+    radial-gradient(28rem 16rem at 100% -4rem, rgb(46 230 168 / 0.13), transparent 62%),
+    linear-gradient(170deg, rgb(9 40 30 / 0.9), rgb(2 11 7 / 0.94) 72%);
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.48);
+}
+.profile-head { border-bottom: none; padding-bottom: 0.4rem; }
+.profile-head h2 { font-size: clamp(2.3rem, 10vw, 3.6rem); }
+.profile-rankline {
+  display: inline-block; border: 1px solid rgb(255 138 60 / 0.4);
+  border-radius: 999px; padding: 0.35rem 0.95rem;
+  background: rgb(255 138 60 / 0.09); color: var(--ivory);
+}
+.profile-actions button, .share-actions button { border-radius: 12px !important; min-height: 3.2rem; }
+.profile-section .stat-grid {
+  border: none; background: transparent; background-image: none;
+  padding: 0; gap: 0.8rem;
+}
+.stat-tile {
+  border: 1px solid rgb(46 230 168 / 0.16) !important;
+  border-top: 3px solid rgb(46 230 168 / 0.55) !important;
+  border-bottom: 1px solid rgb(46 230 168 / 0.16) !important;
+  border-radius: 16px !important; padding: 1rem 1rem 0.85rem !important;
+  background: rgb(2 11 7 / 0.55) !important;
+}
+.stat-tile.stat-hero {
+  border-top: 3px solid var(--copper) !important;
+  background: linear-gradient(135deg, rgb(255 138 60 / 0.16), rgb(2 11 7 / 0.6) 65%) !important;
+}
+.best-post {
+  border: none !important; border-left: 4px solid var(--copper) !important;
+  border-radius: 0 18px 18px 0; padding: 1.2rem 1.2rem 1.1rem;
+  background: linear-gradient(90deg, rgb(255 138 60 / 0.1), rgb(7 35 27 / 0.55)) !important;
+  box-shadow: none;
+}
+.scan-panel { border-radius: 16px; border-left: 4px solid var(--signal); }
+.compare-card { border-radius: 16px; border-top-width: 3px; }
+
+/* Chart: tinted field, pill bars. */
+.chart-block {
+  border: 1px solid rgb(46 230 168 / 0.18); border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgb(10 46 34 / 0.55), rgb(2 11 7 / 0.75));
+  padding: 1.15rem 1rem;
+}
+.chart-track { border-bottom: none; border-radius: 999px; background: rgb(2 11 7 / 0.65) !important; }
+.chart-bar { border-radius: 999px; height: 0.85rem !important; margin-top: 0.22rem; }
+.chart-bar::after { display: none; }
+.chart-head h3::before, .share-head::before { display: none; }
+
+/* Share card: certificate presentation. */
+.card-frame {
+  border: 1px solid rgb(255 138 60 / 0.45); border-radius: 18px;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.55), 0 0 0 6px rgb(255 138 60 / 0.07);
+}
+
+/* Add post and forms: split accents, softer cards. */
+.add-panel {
+  border: 1px solid rgb(255 138 60 / 0.3) !important;
+  border-top: 1px solid rgb(255 138 60 / 0.3) !important;
+  border-radius: 24px; padding: 1.6rem 1.25rem 1.4rem;
+  background: linear-gradient(165deg, rgb(42 28 7 / 0.55), rgb(2 11 7 / 0.92) 70%) !important;
+  box-shadow: 0 26px 56px rgb(0 0 0 / 0.46);
+}
+.add-panel textarea { border-radius: 14px !important; }
+.forms-panel { gap: 1rem; border-top: none !important; }
+.form-card {
+  border-radius: 20px; padding: 1.4rem 1.2rem 1.25rem;
+  background: linear-gradient(170deg, rgb(9 40 30 / 0.85), rgb(2 11 7 / 0.94));
+  box-shadow: 0 22px 48px rgb(0 0 0 / 0.42);
+}
+.form-card:last-child {
+  border-top-color: var(--copper);
+  background: linear-gradient(170deg, rgb(35 24 8 / 0.7), rgb(2 11 7 / 0.94));
+}
+.form-card input, .form-card select { border-radius: 12px !important; min-height: 3.2rem; }
+.form-card button { border-radius: 12px !important; }
+
+/* Methodology: editorial, lead as pull quote, ledger rows. */
+.method-panel {
+  border: none !important; background: transparent !important;
+  box-shadow: none !important; padding: 0.4rem 0 0 !important;
+  margin-top: 3.6rem;
+}
+.method-panel > h2 {
+  font-size: clamp(2rem, 7vw, 2.8rem); display: flex; align-items: center; gap: 1rem;
+}
+.method-panel > h2::after {
+  content: ""; flex: 1; height: 2px;
+  background: linear-gradient(90deg, var(--signal), rgb(255 138 60 / 0.25), transparent);
+}
+.method-lead {
+  border-left: none !important; border-radius: 18px;
+  background: linear-gradient(135deg, rgb(46 230 168 / 0.13), rgb(7 35 27 / 0.6));
+  border: 1px solid rgb(46 230 168 / 0.25);
+  padding: 1.2rem 1.25rem; font-size: 1.12rem;
+}
+.method-ledger > div {
+  border: 1px solid rgb(46 230 168 / 0.13); border-radius: 14px;
+  background: rgb(7 35 27 / 0.4); padding: 0.95rem 1rem; margin-bottom: 0.6rem;
+}
+.method-block {
+  border: 1px solid rgb(46 230 168 / 0.12); border-radius: 18px;
+  background: rgb(2 11 7 / 0.5); padding: 1.2rem 1.15rem 1rem;
+}
+.method-details { border-radius: 14px; }
+footer.masthead-top {
+  border-radius: 20px; border-top: 1px solid rgb(255 138 60 / 0.35);
+  background: linear-gradient(160deg, rgb(9 40 30 / 0.8), rgb(2 11 7 / 0.95));
+  box-shadow: 0 22px 48px rgb(0 0 0 / 0.42);
+}
+
+@media (max-width: 40rem) {
+  .masthead { top: 0.4rem; padding: 0.6rem 0.8rem !important; border-radius: 14px; }
+  .masthead .serif { font-size: 1.3rem; }
+  .gate-mark svg { width: 38px; height: 25px; }
+  .site-nav { display: flex; }
+  .navlink { font-size: 0.62rem; padding: 0.6rem 0.75rem !important; white-space: nowrap; }
+  .navlink + .navlink { padding-left: 0.75rem; }
+  .hero-panel { padding: 1.5rem 1rem 1.2rem !important; border-radius: 20px; }
+  .hero-action { padding: 1.15rem 1rem 1.05rem; border-radius: 16px !important; }
+  .board-panel, .method-panel { margin-top: 2.8rem; }
+  #leaderboard .board-row { border-radius: 14px; }
+  .profile-section, .add-panel { border-radius: 20px; padding: 1.15rem 0.9rem 1.3rem; }
+  .form-card { border-radius: 18px; }
+}
+
+/* Round 447 audit correction: phone nav pills and totals numbers
+   clipped at 390px. Pills share the row and shrink, totals tiles
+   tighten so every digit fits inside its tile. */
+@media (max-width: 40rem) {
+  .site-nav { gap: 0.4rem; }
+  .navlink {
+    flex: 1 1 0; min-width: 0; text-align: center;
+    font-size: 0.56rem; letter-spacing: 0.03em;
+    padding: 0.6rem 0.3rem !important;
+  }
+  .navlink + .navlink { padding-left: 0.3rem; }
+  .navlink::before { width: 0.3rem; height: 0.3rem; margin-right: 0.3rem; border-width: 1.5px; }
+  .totals-grid { grid-template-columns: 0.85fr 1.5fr 0.72fr; gap: 0.5rem; }
+  .totals-stat { padding: 0.7rem 0.6rem 0.6rem; min-width: 0; }
+  .totals-band .totals-num,
+  .totals-band .totals-stat:nth-child(2) .totals-num { font-size: 1.02rem; }
+}
+
+/* Round 447 nav correction two: grid proportions give the long
+   label its room, text may wrap inside the pill instead of
+   running past the viewport edge. */
+@media (max-width: 40rem) {
+  .site-nav { display: grid; grid-template-columns: 1.08fr 0.82fr 1.38fr; gap: 0.4rem; }
+  .navlink {
+    white-space: normal; overflow-wrap: break-word;
+    font-size: 0.54rem; line-height: 1.3; letter-spacing: 0.02em;
+  }
+  .dateline { display: none; }
+}
+
+/* Round 447 totals correction: the desktop console column is
+   narrower than the old full width band, so tile numbers scale
+   down and the views tile takes the wider share. */
+.totals-grid { grid-template-columns: 1fr 1.45fr 0.72fr; gap: 0.6rem; }
+.totals-stat { padding: 0.8rem 0.75rem 0.65rem; min-width: 0; }
+.totals-band .totals-num,
+.totals-band .totals-stat:nth-child(2) .totals-num { font-size: 1.28rem; }
+@media (max-width: 40rem) {
+  .totals-band .totals-num,
+  .totals-band .totals-stat:nth-child(2) .totals-num { font-size: 0.96rem; }
+}
+
+/* Round 447 probe correction: wrapped pill containers read as
+   ovals on phones; they take a card radius instead. */
+.profile-rankline { display: block; border-radius: 16px; padding: 0.7rem 1rem; }
+.board-controls { border-radius: 18px; }
+
+/* Round 448 release audit corrections, from the loaded phone and
+   desktop captures of the round 447 theme. The varied section
+   rhythm stays; legacy layers that fought it are retired here:
+   the broadsheet folio frame and its 3.2rem console offset clipped
+   the desktop search console at the hero edge, the square hero
+   corners outranked the rounded panel, the language toggle rode
+   above the masthead line, anchored sections slid under the
+   sticky masthead, the sort pills wrapped as square blocks, the
+   podium rows kept a hard left bar, and on phones the headline
+   block pushed the search itself below the first screen. */
+section[id], .profile-section, #not-found { scroll-margin-top: 6.25rem; }
+.masthead { align-items: center; }
+.masthead::before {
+  content: ""; position: absolute; left: -0.25rem; right: -0.25rem;
+  top: -0.65rem; height: 0.65rem; background: #020b07;
+  pointer-events: none;
+}
+.masthead > p { align-items: center; }
+.masthead [role="group"] { flex: none; align-self: center; }
+.masthead [role="group"] button { min-height: 2.75rem; }
+.hero-panel::after { display: none; }
+main > section.hero-panel { border-radius: 24px; overflow: hidden; }
+.hero-facts span + span { border-top: none; padding-top: 0; margin-top: 0; }
+.totals-label { font-size: 0.68rem; letter-spacing: 0.08em; white-space: nowrap; }
+.board-controls {
+  align-items: center !important; gap: 0.35rem 0.4rem;
+  width: 100%; padding: 0.45rem 0.6rem;
+}
+.board-controls > span:first-child { padding-left: 0.4rem; }
+.board-controls .sort-tab {
+  border-radius: 999px !important; padding: 0.5rem 0.85rem !important;
+  min-height: 2.75rem; line-height: 1.2;
+}
+#leaderboard ol > li:nth-child(1) .board-row,
+#leaderboard ol > li:nth-child(2) .board-row,
+#leaderboard ol > li:nth-child(3) .board-row {
+  box-shadow: 0 18px 38px rgb(0 0 0 / 0.34) !important;
+  border-left-width: 1px;
+}
+#leaderboard .rank-medal {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; line-height: 1;
+}
+.profile-rankline {
+  background: rgb(46 230 168 / 0.07);
+  border-color: rgb(46 230 168 / 0.35);
+  font-size: 0.94rem; line-height: 1.65;
+}
+@media (min-width: 64rem) {
+  main.main-shell {
+    border-left: none; border-right: none; box-shadow: none;
+    padding-left: 1.5rem !important; padding-right: 1.5rem !important;
+  }
+  .hero-grid { gap: 2.4rem; }
+  .hero-grid::before { display: none; }
+  .hero-copy { padding-right: 0; max-width: none; }
+  .hero-action { margin-left: 0; width: auto; min-width: 0; }
+  .hero-copy h1 { font-size: clamp(3.4rem, 5vw, 4.35rem); }
+  .board-controls { width: fit-content; }
+}
+@media (max-width: 40rem) {
+  .main-shell { padding-top: 0.6rem; }
+  .masthead { padding: 0.55rem 0.8rem !important; }
+  .masthead .serif { font-size: 1.28rem; }
+  .site-nav { margin-top: 0.7rem; }
+  .navlink { min-height: 2.75rem; padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+  main > section.hero-panel {
+    margin-top: 0.9rem; padding: 1.25rem 1rem 1.1rem !important;
+    border-radius: 20px;
+  }
+  .hero-grid { gap: 1.05rem; }
+  .hero-copy > h1 { font-size: 2.02rem; line-height: 1.05; padding-top: 0; }
+  .hero-copy > p:first-of-type {
+    margin-top: 0.8rem; font-size: 0.94rem; line-height: 1.58;
+  }
+  .hero-facts { margin-top: 0; font-size: 0.62rem; line-height: 1.6; }
+  .hero-action { padding: 1rem 0.9rem 0.95rem; }
+  .hero-panel .search-input, .hero-panel .btn-primary { min-height: 3.45rem; }
+  .hero-panel .btn-primary { padding-left: 1.15rem; padding-right: 1.15rem; }
+  .board-controls .sort-tab { padding: 0.5rem 0.7rem !important; }
+}
+
+/* Round 448 correction two, from the desktop leaderboard capture:
+   baseline alignment still lifted the language toggle above the
+   masthead, a legacy radius-zero rule kept every board card
+   square, the second hero fact kept its broadsheet column rule,
+   and the accounts label outgrew its phone tile. */
+.masthead { align-items: center !important; flex-wrap: nowrap; }
+#leaderboard .board-row { border-radius: 16px !important; }
+@media (min-width: 64rem) {
+  .hero-facts span + span { border-left: none; padding-left: 0; }
+}
+@media (max-width: 40rem) {
+  .totals-grid { grid-template-columns: 0.82fr 1.38fr 0.86fr; gap: 0.45rem; }
+  .totals-stat { padding: 0.65rem 0.45rem 0.55rem; }
+  .totals-label { font-size: 0.58rem; letter-spacing: 0.02em; }
+  #leaderboard .board-row { border-radius: 14px !important; }
+}
+
+/* Round 448 correction three, from the phone sort capture: sorting
+   by posts put the views figure into the secondary metric grid,
+   where it broke mid-number, and the leader card kept a square
+   printed inner frame inside its rounded podium card. */
+#leaderboard ol > li:nth-child(1) .board-row { outline: none; }
+.board-secondary b { white-space: nowrap; }
+@media (max-width: 40rem) {
+  .board-secondary:has(> span:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem; row-gap: 0.55rem;
+  }
+}
+
+/* Round 448 correction four, from the methodology and Chinese
+   phone captures: justified lead text opened rivers between
+   words, the Chinese nav label wrapped inside its pill, and the
+   paste panel kept square corners beside rounded form cards. */
+.method-lead, .method-block p, .hero-copy > p:first-of-type {
+  text-align: left; hyphens: none;
+}
+#add-post.add-panel { border-radius: 20px !important; }
+@media (max-width: 40rem) {
+  html[lang="zh-CN"] .site-nav { grid-template-columns: 1fr 0.95fr 1.15fr; }
+  html[lang="zh-CN"] .navlink {
+    white-space: nowrap; font-size: 0.8rem; letter-spacing: 0.02em;
+  }
+}
+
+/* Round 448 correction five, from the desktop Chinese capture:
+   a broadsheet layer centred the nameplate and pinned the
+   language toggle absolute at the masthead corner, where it rode
+   above the bar. The toggle returns to the flex row. */
+@media (min-width: 64rem) {
+  .masthead { justify-content: space-between; }
+  .masthead [role="group"] { position: static; }
+  .site-nav { justify-content: flex-start; }
+}
+
+/* Round 449 owner theme order, second visible pass: the dark green
+   circuit identity read as one repeated surface, so the page now
+   moves like a professional data product. Ivory masthead, deep navy
+   hero stage with a heavy sans headline, ivory totals tiles inside
+   the console, an open leaderboard on alternating navy and warm
+   rows, a teal profile stage, warm add panel, split form accents
+   and an editorial methodology. No data logic, label or control
+   changes; contrast is checked in the phone and desktop captures. */
+body {
+  background-color: #050d16;
+  background-image:
+    radial-gradient(54rem 30rem at 88% -8rem, rgb(46 230 168 / 0.14), transparent 62%),
+    radial-gradient(42rem 26rem at -12% 26rem, rgb(255 176 58 / 0.1), transparent 60%),
+    linear-gradient(rgb(125 216 195 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(125 216 195 / 0.055) 1px, transparent 1px);
+  background-size: auto, auto, 52px 52px, 52px 52px;
+}
+
+/* Masthead becomes an ivory nameplate bar over the dark page. */
+.masthead {
+  background: linear-gradient(100deg, #f6efdd, #e9f4ec 72%, #d9efe4) !important;
+  border: 1px solid rgb(246 239 221 / 0.65) !important;
+  box-shadow: 0 20px 44px rgb(0 0 0 / 0.5) !important;
+}
+.masthead::before { background: #050d16; }
+.masthead .serif { color: #0a1f18; }
+.masthead > p > span:last-child { color: #0d6b4a !important; }
+.masthead [role="group"] {
+  background: #0a1f18; border-color: #0a1f18;
+}
+.masthead [role="group"] button { color: #cfe3d6 !important; }
+.masthead [role="group"] button[aria-pressed="true"] {
+  background: #ffb03a; color: #2a1402 !important;
+}
+
+/* Nav: first pill filled gold, the rest quiet glass. */
+.navlink { background: rgb(10 31 40 / 0.72); border-color: rgb(125 216 195 / 0.28); }
+.site-nav .navlink:first-child {
+  background: linear-gradient(180deg, #ffc46b, #ffb03a);
+  border-color: #ffb03a; color: #2a1402;
+}
+.site-nav .navlink:first-child::before { border-color: #2a1402; }
+@media (hover: hover) {
+  .site-nav .navlink:first-child:hover { color: #2a1402; background: linear-gradient(180deg, #ffd08a, #ffb03a); }
+}
+
+/* Hero: navy stage, heavy sans headline, gold TapeOut word. */
+main > section.hero-panel {
+  background:
+    radial-gradient(36rem 20rem at 102% -4rem, rgb(255 176 58 / 0.2), transparent 60%),
+    radial-gradient(30rem 22rem at -8% 112%, rgb(46 230 168 / 0.16), transparent 62%),
+    linear-gradient(155deg, #0b2a3d 0%, #07231b 52%, #04120d 100%) !important;
+  border-color: rgb(125 216 195 / 0.32) !important;
+}
+.hero-copy h1 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 850; letter-spacing: -0.035em; line-height: 1.02;
+}
+html[lang="zh-CN"] .hero-copy h1 { letter-spacing: 0.01em; line-height: 1.18; }
+.hero-copy h1 em {
+  color: #ffb03a; font-style: normal;
+  text-decoration: underline; text-decoration-color: var(--signal);
+  text-decoration-thickness: 5px; text-underline-offset: 9px;
+}
+.hero-copy > p:first-of-type { color: #c9dcd2 !important; }
+.hero-facts { color: #7dd8c3 !important; }
+.hero-action {
+  background: linear-gradient(180deg, rgb(13 52 66 / 0.92), rgb(3 18 20 / 0.97)) !important;
+  border-color: rgb(125 216 195 / 0.4) !important;
+}
+.search-label { color: #ffb03a; }
+.hero-panel .btn-primary {
+  background: linear-gradient(180deg, #ffc46b, #ff9a3c) !important;
+  color: #2a1402 !important; box-shadow: 0 12px 26px rgb(255 154 60 / 0.3);
+}
+@media (hover: hover) {
+  .hero-panel .btn-primary:hover { background: linear-gradient(180deg, #ffd08a, #ffab52) !important; }
+}
+
+/* Totals tiles turn ivory so the numbers read as printed figures. */
+.totals-stat {
+  background: linear-gradient(165deg, #f8f2e2, #e7f0e6) !important;
+  border-color: rgb(246 239 221 / 0.7) !important;
+}
+.totals-band .totals-num,
+.totals-band .totals-stat:nth-child(2) .totals-num { color: #0a2e22 !important; }
+.totals-label { color: #476155 !important; }
+.totals-ledger { background: rgb(2 12 16 / 0.55); }
+
+/* Leaderboard: sans section head, alternating row fields. */
+.board-panel > h2, .method-panel > h2, .add-panel > h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 850; letter-spacing: -0.03em;
+}
+html[lang="zh-CN"] .board-panel > h2,
+html[lang="zh-CN"] .method-panel > h2,
+html[lang="zh-CN"] .add-panel > h2 { letter-spacing: 0.01em; }
+#leaderboard .board-row { background: rgb(8 34 48 / 0.62); border-color: rgb(125 216 195 / 0.2); }
+#leaderboard ol > li:nth-child(even):not(:nth-child(2)) .board-row {
+  background: rgb(24 32 18 / 0.55); border-color: rgb(255 176 58 / 0.18);
+}
+#leaderboard ol > li:nth-child(1) .board-row {
+  background: linear-gradient(130deg, rgb(255 176 58 / 0.3), rgb(8 34 48 / 0.92) 64%) !important;
+  border-color: rgb(255 176 58 / 0.65);
+}
+#leaderboard ol > li:nth-child(2) .board-row {
+  background: linear-gradient(130deg, rgb(46 230 168 / 0.22), rgb(8 34 48 / 0.9) 64%);
+}
+#leaderboard ol > li:nth-child(3) .board-row {
+  background: linear-gradient(130deg, rgb(125 216 195 / 0.18), rgb(24 32 18 / 0.85) 64%);
+}
+.board-name {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800; letter-spacing: -0.02em;
+}
+.sort-tab[aria-pressed="true"] { background: #ffb03a; color: #2a1402 !important; }
+#board-search { background: rgb(3 18 20 / 0.85) !important; }
+
+/* Profile: teal stage, sans nameplate, varied stat tiles. */
+.profile-section {
+  background:
+    radial-gradient(28rem 16rem at 100% -4rem, rgb(255 176 58 / 0.15), transparent 62%),
+    linear-gradient(165deg, rgb(9 52 62 / 0.94), rgb(3 18 16 / 0.96) 74%);
+  border-color: rgb(125 216 195 / 0.32);
+}
+.profile-head h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 850; letter-spacing: -0.035em;
+}
+.profile-rankline { border-color: rgb(255 176 58 / 0.55); background: rgb(255 176 58 / 0.1); }
+.stat-tile { background: rgb(3 20 24 / 0.72) !important; }
+.stat-tile:nth-child(even) { background: rgb(24 32 18 / 0.6) !important; }
+.stat-tile.stat-hero {
+  background: linear-gradient(135deg, rgb(255 176 58 / 0.24), rgb(3 20 24 / 0.72) 66%) !important;
+  border-top-color: #ffb03a !important;
+}
+.best-post { border-left-color: #ffb03a !important; }
+.chart-block { background: rgb(8 34 48 / 0.5); border-radius: 16px; padding: 1rem; }
+.card-frame { border-color: rgb(255 176 58 / 0.55); }
+
+/* Add, forms and methodology keep their own fields, warmer gold. */
+.add-panel {
+  border-color: rgb(255 176 58 / 0.42) !important;
+  background: linear-gradient(165deg, rgb(52 34 8 / 0.62), rgb(4 16 18 / 0.95) 72%) !important;
+}
+.form-card { background: linear-gradient(170deg, rgb(9 52 62 / 0.85), rgb(3 18 16 / 0.95)); }
+.form-card:last-child { background: linear-gradient(170deg, rgb(52 34 8 / 0.66), rgb(3 18 16 / 0.95)); }
+.method-lead {
+  background: linear-gradient(135deg, rgb(255 176 58 / 0.14), rgb(9 52 62 / 0.55));
+  border-color: rgb(255 176 58 / 0.32);
+}
+.method-block:nth-child(even) { background: rgb(8 34 48 / 0.45); }
+footer.masthead-top {
+  background: linear-gradient(160deg, rgb(9 52 62 / 0.85), rgb(3 18 16 / 0.96));
+  border-top-color: rgb(255 176 58 / 0.45);
+}
+
+@media (max-width: 40rem) {
+  .masthead { border-radius: 14px; }
+  .masthead .serif { font-size: 1.24rem; }
+  .hero-copy > h1 { font-size: 2.06rem; }
+  html[lang="zh-CN"] .hero-copy > h1 { font-size: 1.92rem; }
+}
+
+/* Round 449 correction from the audit captures: a legacy
+   .masthead * inherit rule kept the brand ivory on the new ivory
+   nameplate bar. The brand and its note take dark ink. */
+.masthead > p { color: #0a1f18; }
+.masthead .serif { color: #0a1f18 !important; }
+
+/* Round 450 final audit theme refinement, owner order that the
+   site still read monotonous: each major section now owns a
+   distinct professional field instead of one repeated dark
+   surface. The leaderboard sits on an ivory editorial paper
+   band with dark ink heading and summary over its dark row
+   cards, methodology sits on a deep navy band, the profile
+   keeps its teal stage and the add panel keeps its warm field.
+   CSS only; no data logic, label or control changes. */
+.board-panel {
+  background: linear-gradient(170deg, #f8f2e2 0%, #eef3e4 55%, #e2efe2 100%) !important;
+  border: 1px solid rgb(246 239 221 / 0.75) !important;
+  border-radius: 26px;
+  padding: 1.6rem 1.25rem 1.4rem !important;
+  box-shadow: 0 26px 54px rgb(0 0 0 / 0.45) !important;
+}
+.board-panel > h2 { color: #0a241c !important; }
+.board-panel .board-summary { color: #33503f !important; }
+.board-panel .board-controls {
+  background: #07231b; border-color: #07231b; border-radius: 16px;
+}
+.board-panel #board-search {
+  background: #0a2e22 !important; color: #f6efdd !important;
+  border-color: #0a2e22 !important; border-radius: 14px;
+}
+.board-panel #board-search::placeholder { color: #9fc4ae !important; }
+.board-panel .board-list { border-bottom-color: #0a241c !important; }
+.method-panel {
+  background:
+    radial-gradient(30rem 16rem at 100% -4rem, rgb(125 216 195 / 0.14), transparent 62%),
+    linear-gradient(165deg, #0b2a3d 0%, #061a26 70%) !important;
+  border: 1px solid rgb(125 216 195 / 0.3) !important;
+  border-radius: 26px;
+  padding: 1.6rem 1.25rem 1.4rem !important;
+  box-shadow: 0 26px 54px rgb(0 0 0 / 0.45) !important;
+}
+.add-panel { border-radius: 26px; padding: 1.6rem 1.25rem 1.4rem !important; }
+@media (max-width: 40rem) {
+  .board-panel, .method-panel, .add-panel {
+    border-radius: 20px; padding: 1.25rem 0.9rem 1.1rem !important;
+  }
+}
+
+/* Round 450 correction from the probe capture: a legacy open
+   stage rule held the board transparent with important flags,
+   so the ivory band never painted and its dark heading sat on
+   the dark page. The band rules above now carry the same
+   weight, and the hero fold takes a plum navy stage with a
+   gold top rule so the first screen also reads distinct from
+   the sections below it. */
+main > section.hero-panel {
+  background:
+    radial-gradient(36rem 20rem at 102% -4rem, rgb(255 176 58 / 0.24), transparent 60%),
+    radial-gradient(30rem 22rem at -8% 112%, rgb(46 230 168 / 0.14), transparent 62%),
+    linear-gradient(155deg, #1b2340 0%, #0b2a3d 48%, #04120d 100%) !important;
+  border-top: 4px solid #ffb03a !important;
+}
+
+/* Round 450 correction two from the probe capture: a legacy
+   section[id] transparent rule outranks the class band rules,
+   so the ivory leaderboard and navy methodology fields still
+   did not paint. The id selectors below carry the band. */
+#leaderboard.board-panel {
+  background: linear-gradient(170deg, #f8f2e2 0%, #eef3e4 55%, #e2efe2 100%) !important;
+}
+#methodology.method-panel {
+  background:
+    radial-gradient(30rem 16rem at 100% -4rem, rgb(125 216 195 / 0.14), transparent 62%),
+    linear-gradient(165deg, #0b2a3d 0%, #061a26 70%) !important;
+}
+#add-post.add-panel {
+  background: linear-gradient(165deg, rgb(52 34 8 / 0.62), rgb(4 16 18 / 0.95) 72%) !important;
+}
+
+/* Round 451 owner theme order, third pass after the before and
+   after captures still read as the same dark page: the whole
+   product flips to a light professional data product. Warm paper
+   page, navy masthead, white hero stage with a navy search
+   console, pastel totals tiles, mint leaderboard band with white
+   row cards, deep teal profile stage with white stat and chart
+   cards, peach add panel, white split forms, navy methodology.
+   Every section owns a different field, card shape and rhythm.
+   CSS only; no data logic, label or control changes. */
+:root {
+  color-scheme: light;
+  --bg: #f3f0e7; --surface: #ffffff; --surface2: #ece7da;
+  --text: #12211c; --dim: #4c5a52; --border: #d8d2c2;
+  --accent: #0b7a5c; --on-accent: #ffffff;
+  --brass: #e86a17; --deep: #0d2137; --deep2: #12314f;
+  --warn: #b45309; --warn-bg: #fdf0dd;
+  --copper: #e86a17; --signal: #0b7a5c; --ivory: #12211c;
+  --trace: rgb(18 33 28 / 0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+    --bg: #f3f0e7; --surface: #ffffff; --surface2: #ece7da;
+    --text: #12211c; --dim: #4c5a52; --border: #d8d2c2;
+    --accent: #0b7a5c; --on-accent: #ffffff;
+    --brass: #e86a17; --deep: #0d2137; --deep2: #12314f;
+    --warn: #b45309; --warn-bg: #fdf0dd;
+    --copper: #e86a17; --signal: #0b7a5c; --ivory: #12211c;
+  }
+}
+body {
+  background-color: #f3f0e7;
+  background-image:
+    radial-gradient(46rem 24rem at 92% -6rem, rgb(245 166 35 / 0.16), transparent 62%),
+    radial-gradient(40rem 26rem at -12% 30rem, rgb(11 122 92 / 0.10), transparent 62%),
+    radial-gradient(rgb(18 33 28 / 0.055) 1px, transparent 1.4px);
+  background-size: auto, auto, 22px 22px;
+  color: #12211c;
+}
+::selection { background: #f5a623; color: #2a1402; }
+:focus-visible { outline: 3px solid #0b7a5c; outline-offset: 2px; }
+.serif {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+html[lang="zh-CN"] .serif {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+}
+input, textarea, select, .form-card input, .add-panel textarea,
+#profile input, #profile select, #board-search, #add-post textarea {
+  background: #ffffff !important; color: #12211c !important;
+  border: 1.5px solid #cfc8b4 !important; border-radius: 12px !important;
+  color-scheme: light;
+}
+input::placeholder, textarea::placeholder { color: #7a857c !important; }
+input:focus, textarea:focus, select:focus {
+  border-color: #0b7a5c !important;
+  box-shadow: 0 0 0 4px rgb(11 122 92 / 0.16) !important;
+}
+.badge-pill { border-radius: 999px !important; }
+
+/* Masthead: solid navy bar, white brand, gold language active. */
+.masthead {
+  background: linear-gradient(100deg, #0d2137, #123a3a 78%) !important;
+  border: 1px solid #0d2137 !important; border-radius: 18px;
+  box-shadow: 0 18px 38px rgb(13 33 55 / 0.28) !important;
+  color: #ffffff;
+}
+.masthead::before { background: #f3f0e7; }
+.masthead > p { color: #ffffff; }
+.masthead .serif { color: #ffffff !important; font-weight: 850; }
+.masthead > p > span:last-child { color: #7dd8c3 !important; }
+.masthead [role="group"] { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.25); }
+.masthead [role="group"] button { color: #dbe7df !important; }
+.masthead [role="group"] button[aria-pressed="true"] {
+  background: #f5a623; color: #2a1402 !important;
+}
+
+/* Nav: white pills on paper, first filled teal. */
+.navlink {
+  background: #ffffff; border: 1.5px solid #ddd6c4; color: #12211c;
+  box-shadow: 0 6px 16px rgb(18 33 28 / 0.08);
+}
+.site-nav .navlink:first-child {
+  background: #0b7a5c; border-color: #0b7a5c; color: #ffffff;
+}
+.site-nav .navlink:first-child::before { border-color: #ffffff; }
+@media (hover: hover) {
+  .navlink:hover { background: #e7f2ea; border-color: #0b7a5c; color: #0b5c46; }
+  .site-nav .navlink:first-child:hover { background: #0b5c46; color: #ffffff; }
+}
+.dateline { color: #6b7568; }
+
+/* Hero: white stage, navy headline, navy search console. */
+main > section.hero-panel {
+  --text: #12211c; --dim: #4c5a52; --border: #ddd6c4;
+  --accent: #0b7a5c; --on-accent: #ffffff; --warn: #b45309; --warn-bg: #fdf0dd;
+  background:
+    radial-gradient(30rem 18rem at 104% -4rem, rgb(245 166 35 / 0.22), transparent 62%),
+    radial-gradient(26rem 20rem at -8% 112%, rgb(11 122 92 / 0.13), transparent 62%),
+    linear-gradient(160deg, #fffdf6, #f7f1df 72%) !important;
+  border: 1.5px solid #e3dbc6 !important; border-top: 6px solid #f5a623 !important;
+  border-radius: 28px;
+  box-shadow: 0 28px 56px rgb(18 33 28 / 0.14) !important;
+  color: #12211c;
+}
+.hero-copy h1 { color: #0d2137; }
+.hero-copy h1 em {
+  color: #e86a17; text-decoration-color: #0b7a5c;
+}
+.hero-copy > p:first-of-type { color: #3f4f47 !important; }
+.hero-facts { color: #0b7a5c !important; }
+.hero-facts span::before { background: #e86a17; }
+.hero-action {
+  --text: #ffffff; --dim: #c3d4cb; --border: rgb(255 255 255 / 0.22);
+  --accent: #2ee6a8; --on-accent: #032117; --warn: #ffb03a; --warn-bg: rgb(255 176 58 / 0.14);
+  background: linear-gradient(165deg, #12314f, #0d2137 58%, #07332b) !important;
+  border: 1px solid #0d2137 !important; border-top: 1px solid #0d2137 !important;
+  border-radius: 22px !important; color: #ffffff;
+  box-shadow: 0 26px 50px rgb(13 33 55 / 0.34) !important;
+}
+.search-label { color: #ffb03a; }
+.search-label::before { background: #2ee6a8; }
+.hero-panel .search-input {
+  background: #ffffff !important; color: #12211c !important;
+  border: 2px solid #ffffff !important; border-radius: 14px !important;
+}
+.hero-panel .btn-primary {
+  background: linear-gradient(180deg, #ffb03a, #f08a1d) !important;
+  color: #2a1402 !important; border-radius: 14px !important;
+  box-shadow: 0 12px 24px rgb(240 138 29 / 0.34);
+}
+.recent-pill {
+  background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.28);
+  color: #7dd8c3 !important;
+}
+.recent-pill span { color: #c3d4cb !important; }
+.recent-clear { color: #c3d4cb !important; }
+.totals-band { border-color: rgb(255 255 255 / 0.22) !important; border-top-color: #f5a623 !important; }
+.totals-stat { border: none !important; border-radius: 16px; }
+.totals-stat:nth-child(1) { background: #d9f0e2 !important; }
+.totals-stat:nth-child(2) { background: #ffe3c2 !important; }
+.totals-stat:nth-child(3) { background: #d7e8f7 !important; }
+.totals-band .totals-num,
+.totals-band .totals-stat:nth-child(2) .totals-num { color: #0d2137 !important; }
+.totals-label { color: #4c5a52 !important; }
+.totals-note { color: #dbe7df !important; }
+.totals-ledger {
+  background: rgb(255 255 255 / 0.07); border: 1px dashed rgb(255 255 255 / 0.3);
+  border-radius: 16px; color: #ffffff;
+}
+.totals-ledger dt { color: #ffb03a; }
+.totals-ledger dd { color: #ffffff; }
+
+/* Leaderboard: mint band, white row cards, navy rank chips. */
+#leaderboard.board-panel {
+  --text: #12211c; --dim: #4c5a52; --border: #cfe0d2;
+  --accent: #0b7a5c; --on-accent: #ffffff; --warn: #b45309; --warn-bg: #fdf0dd;
+  --ivory: #12211c; --signal: #0b7a5c; --copper: #e86a17;
+  background: linear-gradient(170deg, #e2f0e4, #eef4e3 58%, #f7efdb) !important;
+  border: 1.5px solid #cfe0d2 !important; border-radius: 28px;
+  box-shadow: 0 24px 48px rgb(18 33 28 / 0.12) !important;
+  color: #12211c;
+}
+.board-panel > h2 { color: #0d2137 !important; }
+.board-panel > h2::after {
+  background: linear-gradient(90deg, #e86a17, rgb(11 122 92 / 0.4), transparent);
+}
+.board-panel .board-summary { color: #3f4f47 !important; }
+.board-panel #board-search {
+  background: #ffffff !important; color: #12211c !important;
+  border: 1.5px solid #c4d8c8 !important; border-radius: 16px !important;
+}
+.board-panel #board-search::placeholder { color: #7a857c !important; }
+.board-panel .board-controls {
+  background: #0d2137; border-color: #0d2137; border-radius: 999px; color: #ffffff;
+}
+.board-controls .sort-tab { color: #dbe7df; }
+.sort-tab[aria-pressed="true"] { background: #f5a623; color: #2a1402 !important; }
+#leaderboard .board-row {
+  background: #ffffff !important; border: 1.5px solid #dde5d6 !important;
+  border-radius: 18px !important; color: #12211c;
+  box-shadow: 0 10px 24px rgb(18 33 28 / 0.07) !important;
+}
+#leaderboard ol > li:nth-child(even):not(:nth-child(2)) .board-row {
+  background: #fffaf0 !important; border-color: #eadfc6 !important;
+}
+#leaderboard ol > li:nth-child(1) .board-row {
+  background: linear-gradient(130deg, #ffe3c2, #ffffff 66%) !important;
+  border-color: #f5a623 !important;
+  box-shadow: 0 20px 40px rgb(232 106 23 / 0.18) !important;
+}
+#leaderboard ol > li:nth-child(2) .board-row {
+  background: linear-gradient(130deg, #d9f0e2, #ffffff 66%) !important;
+  border-color: #7fc7a8 !important;
+}
+#leaderboard ol > li:nth-child(3) .board-row {
+  background: linear-gradient(130deg, #d7e8f7, #ffffff 66%) !important;
+  border-color: #9dbfdd !important;
+}
+@media (hover: hover) {
+  #leaderboard .board-row:hover {
+    background: #ffffff !important; border-color: #0b7a5c !important;
+  }
+}
+.board-name { color: #0d2137; }
+.board-counted, .board-detail, .board-secondary { color: #4c5a52 !important; }
+.board-secondary { border-top-color: #e3dbc6; }
+.board-secondary b { color: #0d2137 !important; }
+.board-metric { border-top-color: #e3dbc6; }
+.board-metric .serif { color: #0d2137; }
+#leaderboard .rank-medal {
+  background: #0d2137 !important; color: #ffffff !important;
+  border: none !important; border-radius: 50% !important;
+}
+#leaderboard ol > li:nth-child(1) .rank-medal {
+  background: #e86a17 !important; color: #ffffff !important;
+}
+#leaderboard ol > li:nth-child(2) .rank-medal { background: #0b7a5c !important; }
+#leaderboard ol > li:nth-child(3) .rank-medal { background: #2f6fb2 !important; }
+#leaderboard .badge-pill { border-color: #b45309 !important; color: #b45309 !important; background: #fdf0dd; }
+
+/* Profile: deep teal stage, white stat, best post and chart cards. */
+.profile-section {
+  --text: #ffffff; --dim: #c3d4cb; --border: rgb(255 255 255 / 0.22);
+  --accent: #2ee6a8; --on-accent: #032117; --warn: #ffb03a; --warn-bg: rgb(255 176 58 / 0.14);
+  --surface: #0a3d33; --surface2: #0d4a3e; --ivory: #ffffff;
+  --signal: #2ee6a8; --copper: #ff9a3c; --brass: #ff9a3c;
+  background:
+    radial-gradient(28rem 16rem at 100% -4rem, rgb(245 166 35 / 0.2), transparent 62%),
+    linear-gradient(165deg, #0a4a3e, #07332b 58%, #0d2137) !important;
+  border: 1.5px solid #07332b !important; border-radius: 28px;
+  box-shadow: 0 28px 56px rgb(7 51 43 / 0.3) !important;
+  color: #ffffff;
+}
+.profile-head h2 { color: #ffffff; }
+.profile-rankline {
+  background: #f5a623; border-color: #f5a623; color: #2a1402; font-weight: 700;
+}
+.profile-actions button, .share-actions button { border-radius: 999px !important; }
+.scan-panel {
+  --text: #12211c; --dim: #4c5a52; --border: #ddd6c4;
+  --accent: #0b7a5c; --warn: #b45309;
+  background: #fffdf6 !important; color: #12211c; border-radius: 18px;
+}
+.stat-tile {
+  --text: #12211c; --dim: #4c5a52;
+  background: #ffffff !important; color: #12211c;
+  border: 1.5px solid #ffffff !important; border-top: 5px solid #0b7a5c !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 28px rgb(0 0 0 / 0.18);
+}
+.stat-tile:nth-child(even) { background: #eef6ef !important; border-top-color: #2f6fb2 !important; }
+.stat-tile.stat-hero {
+  background: linear-gradient(135deg, #ffe3c2, #ffffff 68%) !important;
+  border-top-color: #e86a17 !important;
+}
+.stat-tile.stat-hero dd { color: #0d2137 !important; }
+.stat-tile dd { color: #0d2137; }
+.best-post {
+  --text: #12211c; --dim: #4c5a52; --accent: #0b7a5c;
+  background: #fff7e8 !important; color: #12211c;
+  border-left: 6px solid #e86a17 !important; border-radius: 0 20px 20px 0;
+}
+.best-post a { color: #0d2137; }
+.chart-head h3, .share-head { color: #ffffff; border-bottom-color: rgb(255 255 255 / 0.25); }
+.chart-block {
+  --text: #12211c; --dim: #4c5a52; --border: #e3dbc6;
+  --accent: #0b7a5c; --brass: #e86a17;
+  background: #ffffff !important; color: #12211c;
+  border: 1.5px solid #ffffff; border-radius: 20px;
+  box-shadow: 0 16px 32px rgb(0 0 0 / 0.18);
+}
+.chart-track { background: #ece7da !important; }
+.chart-bar { opacity: 1 !important; }
+.compare-card {
+  --text: #12211c; --dim: #4c5a52; --accent: #0b7a5c; --warn: #b45309;
+  background: #ffffff !important; color: #12211c; border-radius: 18px;
+  border: 1.5px solid #ffffff;
+}
+.compare-card.compare-likely { background: #fff3df !important; }
+.card-frame {
+  border: 2px solid #f5a623; border-radius: 20px;
+  box-shadow: 0 26px 52px rgb(0 0 0 / 0.34), 10px 10px 0 0 rgb(245 166 35 / 0.35);
+}
+.profile-section li { border-color: rgb(255 255 255 / 0.18) !important; }
+.profile-section a { color: #7dd8c3; }
+.best-post a, .compare-card a { color: #0d2137; }
+
+/* Add post: peach panel, white paste field, orange action. */
+#add-post.add-panel {
+  --text: #3a2408; --dim: #6b543a; --border: #eccfa8;
+  --accent: #b45309; --on-accent: #ffffff; --warn: #b45309; --warn-bg: #ffffff;
+  background: linear-gradient(165deg, #ffe9cf, #fff7e8 68%) !important;
+  border: 1.5px solid #eccfa8 !important; border-radius: 28px;
+  box-shadow: 0 24px 48px rgb(180 83 9 / 0.14) !important;
+  color: #3a2408;
+}
+.add-panel > h2 { color: #7c3f06; }
+.add-panel .btn-ink {
+  background: #e86a17 !important; color: #ffffff !important; border-radius: 999px !important;
+}
+
+/* Forms: two white cards, teal and orange tops, pill actions. */
+.forms-panel { border-top: none !important; }
+.form-card {
+  --text: #12211c; --dim: #4c5a52; --border: #ddd6c4;
+  --accent: #0b7a5c; --on-accent: #ffffff; --warn: #b45309; --warn-bg: #fdf0dd;
+  background: #ffffff !important; color: #12211c;
+  border: 1.5px solid #e3dbc6 !important; border-top: 6px solid #0b7a5c !important;
+  border-radius: 24px; box-shadow: 0 20px 42px rgb(18 33 28 / 0.1);
+}
+.form-card:last-child {
+  background: #fffaf0 !important; border-top-color: #e86a17 !important;
+}
+.form-card h2 { color: #0d2137; border-bottom-color: #e3dbc6; }
+.form-card label { color: #4c5a52; }
+.form-card button { border-radius: 999px !important; }
+.form-card .btn-ink { border-color: #0d2137 !important; color: #0d2137 !important; }
+
+/* Methodology: navy band, ivory lead, translucent ledger cards. */
+#methodology.method-panel {
+  --text: #ffffff; --dim: #c9d6e4; --border: rgb(255 255 255 / 0.2);
+  --accent: #2ee6a8; --on-accent: #032117; --warn: #ffb03a; --warn-bg: rgb(255 176 58 / 0.14);
+  --ivory: #ffffff; --signal: #2ee6a8; --copper: #ff9a3c;
+  background:
+    radial-gradient(30rem 16rem at 100% -4rem, rgb(46 230 168 / 0.16), transparent 62%),
+    linear-gradient(165deg, #12314f, #0d2137 72%) !important;
+  border: 1.5px solid #0d2137 !important; border-radius: 28px;
+  box-shadow: 0 28px 56px rgb(13 33 55 / 0.3) !important;
+  color: #ffffff;
+}
+.method-panel > h2 { color: #ffffff; }
+.method-panel > h2::after {
+  background: linear-gradient(90deg, #f5a623, rgb(46 230 168 / 0.4), transparent);
+}
+.method-lead {
+  --text: #12211c;
+  background: #f8f2e2 !important; color: #12211c;
+  border: 1.5px solid #f8f2e2 !important; border-radius: 20px;
+}
+.method-ledger > div {
+  background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 16px;
+}
+.method-ledger dt { color: #ffb03a; }
+.method-ledger dd { color: #dbe7df !important; }
+.method-block {
+  background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 20px;
+}
+.method-block:nth-child(even) { background: rgb(46 230 168 / 0.08); }
+.method-block h3, .method-panel > h3 { color: #ffffff; }
+.method-block p, .method-panel > p { color: #c9d6e4 !important; }
+.method-details {
+  background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 16px; color: #ffffff;
+}
+.method-details p { color: #c9d6e4 !important; }
+.method-panel a { color: #7dd8c3; }
+
+/* Footer: navy closing band. */
+footer.masthead-top {
+  --text: #ffffff; --dim: #c9d6e4; --accent: #7dd8c3;
+  background: linear-gradient(160deg, #12314f, #0d2137) !important;
+  border-top: 5px solid #f5a623; border-radius: 24px; color: #c9d6e4;
+  box-shadow: 0 22px 44px rgb(13 33 55 / 0.26);
+}
+footer.masthead-top a, footer.masthead-top button { color: #7dd8c3 !important; }
+
+@media (max-width: 40rem) {
+  main > section.hero-panel { border-radius: 22px; }
+  #leaderboard.board-panel, #methodology.method-panel,
+  #add-post.add-panel, .profile-section { border-radius: 22px; }
+  .masthead { border-radius: 16px; }
+  .board-panel .board-controls { border-radius: 18px; }
+}
+
+/* Round 451 audit correction: legacy ledger rules coloured the
+   totals detail values with the old ivory token, now dark ink, so
+   they sat near-black on the navy console. Values take white,
+   labels gold, and the stray legacy rule above the phone headline
+   is retired. */
+.hero-action .totals-ledger dt { color: #ffb03a !important; }
+.hero-action .totals-ledger dd { color: #ffffff !important; }
+.hero-action .totals-note { color: #dbe7df !important; }
+.hero-copy > p:first-of-type {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html[lang="zh-CN"] .hero-copy > p:first-of-type {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+}
+.hero-copy h1::before, .hero-copy::before { display: none !important; content: none !important; }
+main > section.hero-panel::before { display: none !important; content: none !important; }
+
+/* Round 451 probe correction: a legacy first row rule coloured
+   every styled span pale mint for the old dark podium card, so
+   the leader name and detail lines washed out on the new light
+   card. Board text now takes dark ink at the same weight. */
+#leaderboard ol > li .board-row [style] { color: #4c5a52 !important; }
+#leaderboard ol > li .board-row .board-name { color: #0d2137 !important; }
+#leaderboard ol > li .board-row b { color: #0d2137 !important; }
+#leaderboard ol > li .board-row .badge-pill {
+  color: #b45309 !important; border-color: #b45309 !important; background: #fdf0dd !important;
+}
+#leaderboard ol > li .board-row .board-metric .serif { color: #0d2137 !important; }
+#leaderboard ol > li:nth-child(n) .board-row [style] { color: #4c5a52 !important; }
+#leaderboard ol > li:nth-child(n) .board-row .board-name { color: #0d2137 !important; }
+#leaderboard ol > li:nth-child(n) .board-row b { color: #0d2137 !important; }
+
+/* Round 451 probe correction two: the legacy section[id]
+   transparent rule outranked the profile class stage, so the
+   teal field never painted and white profile text sat on paper.
+   The id selector carries the stage; the gold rank line takes
+   dark ink text and link. */
+#profile.profile-section {
+  background:
+    radial-gradient(28rem 16rem at 100% -4rem, rgb(245 166 35 / 0.2), transparent 62%),
+    linear-gradient(165deg, #0a4a3e, #07332b 58%, #0d2137) !important;
+}
+#profile .profile-rankline { color: #2a1402 !important; }
+#profile .profile-rankline a { color: #7c3f06 !important; }
+#methodology .method-lead { color: #12211c !important; }
+.hero-action .recent-pill { color: #7dd8c3 !important; }
+.hero-copy h1 { border-top: none !important; }
+main > section.hero-panel::after { display: none !important; content: none !important; }
+.hero-grid::before, .hero-copy::after, .hero-copy h1::after { display: none !important; content: none !important; }
+
+/* Round 451 audit correction three: the totals loading skeleton
+   used fixed width blocks in a flex row and the third block
+   spilled past the console card on phones. It now shares the
+   card width in three columns. */
+.hero-action .totals-band > div.flex {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem;
+}
+.hero-action .totals-band > div.flex > span { min-width: 0; }
+.hero-action .totals-band > div.flex .animate-pulse { width: 100% !important; max-width: 5rem; }
+#profile .profile-rankline span, #profile .profile-rankline [style] { color: #2a1402 !important; }
+
+/* Round 452 final audit pass: identity rails so the light theme
+   reads as TapeOut at a glance, and the chart track fix from the
+   scrolled phone capture, where a legacy dark track made a zero
+   month look full and the bar segment sat navy inside it. */
+.masthead { border-bottom: 5px solid #f5a623 !important; }
+main > section.hero-panel {
+  border-left: 8px solid #0b7a5c !important;
+  background:
+    radial-gradient(rgb(11 122 92 / 0.10) 1.6px, transparent 2.2px),
+    radial-gradient(30rem 18rem at 104% -4rem, rgb(245 166 35 / 0.22), transparent 62%),
+    linear-gradient(160deg, #fffdf6, #f7f1df 72%) !important;
+  background-size: 26px 26px, auto, auto !important;
+}
+#leaderboard.board-panel { border-top: 6px solid #0b7a5c !important; }
+#profile.profile-section { border-top: 6px solid #f5a623 !important; }
+#add-post.add-panel { border-top: 6px solid #e86a17 !important; }
+#methodology.method-panel { border-top: 6px solid #2ee6a8 !important; }
+#profile .chart-block .chart-track {
+  background: #e9e2d0 !important; border-radius: 999px !important;
+  box-shadow: inset 0 1px 3px rgb(18 33 28 / 0.18);
+}
+#profile .chart-block .chart-bar {
+  background: linear-gradient(90deg, #0b7a5c, #2fbf8f) !important;
+  height: 100% !important; margin-top: 0 !important;
+  border-radius: 999px !important; min-width: 0 !important;
+}
+#profile .chart-block .chart-row { min-height: 1.75rem; }
+
+/* Round 453 final audit pass: primary surfaces go clearly light.
+   Masthead and search console flip from navy to white and mint,
+   identity carried by the gold rule, teal rail, orange TapeOut
+   word and pastel totals tiles. Dark fields remain only as the
+   varied profile and methodology stages below the fold. */
+.masthead {
+  background: linear-gradient(100deg, #ffffff, #eef6ef 78%) !important;
+  border: 1.5px solid #d8d2c2 !important;
+  border-bottom: 5px solid #f5a623 !important;
+  box-shadow: 0 16px 34px rgb(18 33 28 / 0.12) !important;
+  color: #0d2137;
+}
+.masthead > p { color: #0d2137; }
+.masthead .serif { color: #0d2137 !important; }
+.masthead > p > span:last-child { color: #0b7a5c !important; }
+.masthead [role="group"] { background: #eef6ef; border-color: #cfe0d2; }
+.masthead [role="group"] button { color: #4c5a52 !important; }
+.masthead [role="group"] button[aria-pressed="true"] {
+  background: #f5a623; color: #2a1402 !important;
+}
+.hero-action {
+  --text: #12211c; --dim: #4c5a52; --border: #cfe0d2;
+  --accent: #0b7a5c; --on-accent: #ffffff; --warn: #b45309; --warn-bg: #fdf0dd;
+  background: linear-gradient(165deg, #ffffff, #e7f2ea 62%, #fdf3df) !important;
+  border: 1.5px solid #cfe0d2 !important; border-top: 6px solid #0b7a5c !important;
+  color: #12211c;
+  box-shadow: 0 24px 48px rgb(11 122 92 / 0.16) !important;
+}
+.search-label { color: #0b7a5c; }
+.search-label::before { background: #e86a17; }
+.hero-panel .search-input {
+  border: 2px solid #0b7a5c !important;
+}
+.recent-pill {
+  background: #ffffff; border-color: #cfe0d2; color: #0b5c46 !important;
+}
+.recent-pill span { color: #4c5a52 !important; }
+.recent-clear { color: #4c5a52 !important; }
+.totals-band { border-color: #cfe0d2 !important; border-top-color: #f5a623 !important; }
+.totals-note { color: #3f4f47 !important; }
+.hero-action .totals-note { color: #3f4f47 !important; }
+.totals-ledger {
+  background: rgb(255 255 255 / 0.72); border: 1.5px dashed #9fc7ae;
+  color: #12211c;
+}
+.hero-action .totals-ledger dt { color: #0b7a5c !important; }
+.hero-action .totals-ledger dd { color: #0d2137 !important; }
+.hero-action .badge-pill {
+  color: #b45309 !important; border-color: #b45309 !important; background: #fdf0dd !important;
+}
+
+/* Round 453 probe correction from the desktop Chinese share
+   capture: the download action sat white on white inside the
+   teal profile stage. It takes the gold action fill, copy
+   keeps a mint outline. */
+#profile .share-actions button:first-child {
+  background: linear-gradient(180deg, #ffb03a, #f08a1d) !important;
+  color: #2a1402 !important; border: none !important;
+}
+#profile .share-actions button:last-child {
+  background: transparent !important; color: #7dd8c3 !important;
+  border: 1.5px solid #2ee6a8 !important;
+}
+
+/* Round 454 final audit correction: on the scrolled phone profile
+   the direct stage lines (lifetime note, stat captions, chart and
+   share headings, share caption) ran to the teal stage edge and
+   clipped at the right in English and Chinese, while the cards
+   inside sat inset. The stage now carries its own inline padding
+   at every width and its direct children cannot exceed it. */
+#profile.profile-section {
+  padding-left: 1.1rem !important; padding-right: 1.1rem !important;
+  overflow: hidden;
+}
+#profile.profile-section > * { max-width: 100%; }
+#profile.profile-section > p,
+#profile.profile-section > h3,
+#profile .chart-head,
+#profile .share-head {
+  margin-left: 0 !important; margin-right: 0 !important;
+  overflow-wrap: break-word;
+}
+@media (min-width: 40rem) {
+  #profile.profile-section {
+    padding-left: 1.8rem !important; padding-right: 1.8rem !important;
+  }
+}
