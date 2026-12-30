@@ -1,5 +1,5 @@
 {
-  "description": "A TapeOut creator stats website where searching an X username shows tracked TapeOut post count, total views, likes and comments, a leaderboard, and a downloadable share card.",
+  "description": "An independent community counter for public TapeOut posts on X: search any public username for their counted posts, views, likes and comments, with a profile, charts, a downloadable share card, and Add a post for pasting public post links. It only reads posts that are already public and adds up their public numbers.",
   "entry": "client/dist/index.html",
   "name": "TapeOut Voice",
   "platformVersion": 33,
